@@ -1,4 +1,5 @@
-.motion-case-page { overflow-x: clip; }
+.motion-case-page, .motion-case-page main { overflow-x: clip; }
+.work-head h2 { width: fit-content; max-width: 100%; }
 .portfolio-nav .site-head { border-bottom: 0; }
 .portfolio-nav .head-label { color: #4c5260; }
 .case-brand { flex: none; }
