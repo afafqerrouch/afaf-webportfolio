@@ -1,0 +1,54 @@
+.portfolio-nav {
+  color: #17243b;
+  background: #f5f0e7;
+  border-bottom: 1px solid #c8c0b6;
+}
+
+.portfolio-nav a:focus-visible {
+  outline-color: currentColor;
+}
+
+.portfolio-nav .language-switch {
+  display: flex;
+  flex: none;
+  gap: 0.15rem;
+  align-items: center;
+  font: 650 0.8rem/1 system-ui, sans-serif;
+}
+
+.language-switch a {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2.75rem;
+  border-radius: 0.2rem;
+  text-decoration: none;
+}
+
+.language-switch a[aria-current] {
+  background: #e7ddd0;
+  color: #17243b;
+}
+
+@media (max-width: 660px) {
+  .portfolio-nav :is(.topbar_inner, .site-head) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 0.5rem;
+    padding-block-end: 0.25rem;
+  }
+
+  .portfolio-nav :is(.topbar_nav, .case-main-nav) {
+    justify-self: end;
+    gap: clamp(0.5rem, 2.6vw, 1rem);
+  }
+
+  .portfolio-nav .language-switch {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 430px) {
+  html[lang="fr"] #contact-title { font-size: clamp(2.75rem, 11vw, 3.55rem); }
+}

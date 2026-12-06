@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a2c"><meta name="description" content="Afaf Qerrouech’s portfolio. Web development and interactive projects, from scroll animation to web apps."><title>Afaf Qerrouech / Web Portfolio</title><link rel="icon" href="../assets/aq-logo-icon.png" type="image/png" sizes="96x96"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../motion-cases.css"><link rel="stylesheet" href="../portfolio-nav.css?v=2"><script src="../motion.js?v=2" defer></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="../motion-portfolio.js?v=2" defer></script>
+<link rel="alternate" hreflang="nl" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/projecten">
+<link rel="alternate" hreflang="en" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/en/projecten">
+<link rel="alternate" hreflang="fr" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/fr/projecten">
+<link rel="alternate" hreflang="x-default" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/projecten">
+</head>
+<body class="motion-case-page">
+<a class="skip" href="#werk">Skip to projects</a>
+<header class="portfolio-nav" id="boven"><div class="wrap site-head"><a class="wordmark case-brand" href="index.html"><img src="../assets/aq-logo.webp" width="256" height="256" alt="Afaf Qerrouech · Portfolio"></a><nav class="case-main-nav" aria-label="Main navigation"><a href="#overzicht">Projects</a><a href="index.html#profiel">Profile</a><a href="index.html#contact">Contact</a></nav><nav class="language-switch" aria-label="Choose a language" dir="ltr"><a href="../projecten.html" lang="nl" hreflang="nl" aria-label="Nederlands">NL</a><a href="../en/projecten.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="../fr/projecten.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></div></header>
+<main>
+<section class="hero wrap case-hero turn-stage" data-motion-section aria-labelledby="intro-title">
+<div class="hero-copy" data-turn="title"><p class="label"><span class="status"></span> Portfolio / Afaf Qerrouech</p><h1 id="intro-title">From idea<br>to project<span>.</span></h1><p class="hero-lead">What I wanted to achieve with each project, how I approached it and what you can try for yourself.</p><a class="pill" href="#overzicht">View the project list</a></div>
+<figure class="hero-figure" data-turn="right"><img src="../assets/melt-laptop.webp" width="850" height="1512" alt="MELT. on a laptop in a dark setting lit in purple" fetchpriority="high"><figcaption><span>Featured project</span><strong>MELT.</strong></figcaption></figure>
+</section>
+<section class="work" data-motion-section id="werk" aria-labelledby="werk-title">
+<div class="wrap work-head turn-stage" id="overzicht"><p class="label">Portfolio / Projects</p><h2 id="werk-title" data-turn="type-left">Selected work<span>.</span></h2><nav class="case-nav" aria-label="Choose a project"><a href="#melt">MELT.</a><a href="#tamarind">Tamarind</a><a href="#le-grand-chic">Le Grand Chic</a><a href="#maandbalans">Maandbalans</a><a href="#dream-garden">Dream Garden</a><a href="#roastco">Roast &amp; Co.</a></nav></div>
+<article class="feature" id="melt">
+<div class="wrap feature-head turn-stage"><div><p class="label">Interactive web concept</p><h3 data-turn="left">MELT<span>.</span></h3></div><div><h4>From cacao bean to chocolate</h4><p>A digital brand concept where scrolling drives the product showcase. Visitors set their own pace.</p></div></div>
+<div class="sequence cocoa" data-sequence data-path="melt" data-count="84" aria-label="Scroll animation for the chocolate website">
+<div class="pin cocoa-pin"><div class="wrap cocoa-wrap"><div class="demo-label"><strong>MELT.</strong><span>Interactive scene</span></div>
+<div class="visual"><img class="poster" src="../assets/melt/00.webp" alt="A cacao bean on a light, warm-toned background" width="880" height="495" loading="lazy"><canvas aria-hidden="true" hidden></canvas></div>
+<div class="demo-controls"><label for="cacao-slider">Scroll or drag</label><input id="cacao-slider" type="range" min="0" max="83" value="0" aria-label="Choose a frame from the chocolate scene" hidden><span class="counter" aria-hidden="true">01 / 84</span></div><div class="storyboard" role="group" aria-label="Choose a scene in the storyboard" hidden><button type="button" class="shot" data-frame="0" aria-label="Cacao bean" aria-pressed="true"><img src="../assets/melt/00.webp" width="880" height="495" alt="" loading="lazy"><span>Cacao bean</span></button><button type="button" class="shot" data-frame="8" aria-label="Cracking open" aria-pressed="false"><img src="../assets/melt/08.webp" width="880" height="495" alt="" loading="lazy"><span>Cracking open</span></button><button type="button" class="shot" data-frame="18" aria-label="Chocolate" aria-pressed="false"><img src="../assets/melt/18.webp" width="880" height="495" alt="" loading="lazy"><span>Chocolate</span></button><button type="button" class="shot" data-frame="33" aria-label="Swirl" aria-pressed="false"><img src="../assets/melt/33.webp" width="880" height="495" alt="" loading="lazy"><span>Swirl</span></button><button type="button" class="shot" data-frame="56" aria-label="Praline" aria-pressed="false"><img src="../assets/melt/56.webp" width="880" height="495" alt="" loading="lazy"><span>Praline</span></button><button type="button" class="shot" data-frame="83" aria-label="Final frame" aria-pressed="false"><img src="../assets/melt/83.webp" width="880" height="495" alt="" loading="lazy"><span>Final frame</span></button></div>
+</div></div></div>
+<div class="wrap feature-foot"><div class="case-facts"><div><h4>Goal</h4><p>The product story guides visitors through the scene, from a nearly still cacao bean to flowing chocolate.</p></div><div><h4>Implementation</h4><p>JavaScript maps scroll position to WebP frames on a canvas. The demo also includes a keyboard-accessible slider.</p></div><div><h4>Design choice</h4><p>Visitors control the pace. People who prefer reduced motion see a still image first.</p></div><div class="tags"><span>JavaScript</span><span>Canvas</span><span>WebP</span><span>Responsive</span></div></div><details class="reel"><summary>Watch the laptop reel</summary><video controls playsinline preload="none" aria-label="MELT. laptop reel" data-src="../assets/melt-reel.mp4"></video></details></div>
+</article>
+<div class="wrap journal" id="meer">
+<article class="entry turn-stage" id="tamarind"><div class="entry-media tamarind-media" data-turn="left"><img src="../assets/tamarind-wok.webp" width="900" height="1350" alt="Noodles and prawns tossed in a wok over flames" loading="lazy" decoding="async"></div><div class="entry-copy"><p class="label">Website showcase / Reel</p><h3>Tamarind</h3><div class="case-facts"><div><h4>Goal</h4><p>Showcase the existing website in a short vertical video using a recording of its original design.</p></div><div><h4>Implementation</h4><p>I used a recording of the original website, cropped it for a vertical format and gave the edit a faster pace than the first version.</p></div></div><details class="reel"><summary>Watch the Tamarind reel</summary><video controls playsinline preload="none" aria-label="Tamarind vertical reel" data-src="../assets/tamarind-reel.mp4"></video></details></div></article>
+<article class="entry lgc-entry turn-stage" id="le-grand-chic">
+<figure class="case-shot" data-turn="right"><img src="../assets/le-grand-chic-journey.webp" width="1600" height="761" alt="Evening wear and the colourful Le Grand Chic pattern-cutting books" loading="lazy" decoding="async"><figcaption>Module 05 · Evening wear</figcaption></figure>
+<div class="entry-copy"><p class="label">Front end / Motion prototype</p><h3>Le Grand Chic</h3>
+<div class="case-facts">
+<div><h4>Goal</h4><p>Design a French-language website that clearly presents six pattern-cutting course modules. A dedicated ‘Nos outils’ page covers the method’s tools and books.</p></div>
+<div><h4>Design</h4><p>Each module has its own accent colour. Linen textures and gold details evoke the materials of a fashion atelier.</p></div>
+<div><h4>Interaction</h4><p>The homepage centres on a 3D canvas for the pattern books and section navigation that follows the scroll. This case study shows the prototype’s visual design.</p></div>
+</div><div class="tags"><span>HTML</span><span>CSS</span><span>Three.js</span><span>GSAP</span></div>
+</div></article>
+<article class="entry turn-stage" id="maandbalans" aria-labelledby="maandbalans-titel">
+<figure class="entry-media balance-app" data-turn="hinge"><a href="../assets/maandbalans-dashboard.png"><img src="../assets/maandbalans-dashboard.png" width="1440" height="1155" alt="Maandbalans dashboard with monthly totals, category budgets and recent transactions" loading="lazy" decoding="async"></a><figcaption>Dashboard with sample data</figcaption></figure>
+<div class="entry-copy">
+<p class="label">Web app / Syntra West team project</p><h3 id="maandbalans-titel">Maandbalans</h3>
+<div class="case-facts">
+<div><h4>Goal</h4><p>I built a personal budget planner with Jens that shows your monthly spending and how much is left in each category budget.</p></div>
+<div><h4>What the app does</h4><p>Record income and expenses, search and filter transactions, and track your current and savings accounts. The dashboard brings together your balance, spending by category and most recent transactions.</p></div>
+<div><h4>Budget alerts</h4><p>The app warns you when you’ve used 80% of your budget. If a new expense takes you over budget, it shows by how much and asks you to confirm.</p></div>
+<div><h4>Technical architecture</h4><p>Our TypeScript front end uses Supabase Auth for user accounts. The relational PostgreSQL data model links transactions, budgets and accounts to each user.</p></div>
+</div>
+<div class="tags"><span>TypeScript</span><span>Tailwind CSS</span><span>Vite</span><span>Supabase</span><span>PostgreSQL</span></div>
+<p><a href="https://afafqerrouch.github.io/maandbalans-v2/">Visit the Maandbalans project site (Dutch)</a></p>
+<figure class="case-shot"><a href="../assets/maandbalans-budgetmelding.png"><img src="../assets/maandbalans-budgetmelding.png" width="1440" height="900" alt="Confirmation dialog showing how far a new expense exceeds the grocery budget" loading="lazy" decoding="async"></a><figcaption>Over-budget confirmation with sample data</figcaption></figure>
+</div></article>
+<article class="entry turn-stage" id="dream-garden" aria-labelledby="dream-title">
+<div class="entry-media dream-art" data-turn="dream"><img src="../assets/dream-garden-lookbook.webp" srcset="../assets/dream-garden-lookbook-klein.webp 724w, ../assets/dream-garden-lookbook.webp 1448w" sizes="(max-width: 760px) 90vw, 48vw" width="1448" height="1086" alt="Two models in floral clothing beside a velvet chair in the Dream Garden lookbook" loading="lazy" decoding="async"></div>
+<div class="entry-copy"><p class="label">Motion study / Interactive lookbook</p><h3 id="dream-title">HIJOY — Dream Garden</h3>
+<div class="case-facts"><div><h4>Goal</h4><p>Explore how scrolling can guide visitors through a fashion collection.</p></div><div><h4>Implementation</h4><p>The lookbook stays in place as you scroll. Image layers move and zoom while the title and clothing details change across the three looks.</p></div><div><h4>Transition</h4><p>A flower with an eye at its centre marks the transition from the intro to the lookbook.</p></div></div>
+<div class="tags"><span>JavaScript</span><span>GSAP</span><span>ScrollTrigger</span><span>Tailwind CSS</span></div>
+<figure class="case-shot"><img src="../assets/dream-garden-oogbloem.webp" width="724" height="543" alt="A coral-coloured flower with an eye at its centre, surrounded by botanical details" loading="lazy" decoding="async"><figcaption>The transition into the lookbook</figcaption></figure>
+</div></article>
+<article class="entry turn-stage" id="roastco" aria-labelledby="roast-title">
+<figure class="case-shot" data-turn="left"><img src="../assets/roast-co-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A roasted coffee bean on a light, warm-toned background"><figcaption>Opening frame of the scroll-driven intro</figcaption></figure>
+<div class="entry-copy">
+<p class="label">Front end / School project</p><h3 id="roast-title">Roast &amp; Co.</h3>
+<div class="case-facts">
+<div><h4>Goal</h4><p>An interactive website for a fictional coffee bar in Ghent. The intro follows the coffee story from bean to cup. You can then browse the menu by category.</p></div>
+<div><h4>Implementation</h4><p>GSAP ScrollTrigger maps the scroll position to WebP frames on a canvas and reveals each scene’s text. Lenis smooths the scrolling. People who prefer reduced motion see still images.</p></div>
+</div>
+<div class="tags"><span>JavaScript</span><span>GSAP</span><span>ScrollTrigger</span><span>Lenis</span><span>Tailwind CSS</span></div>
+<p><a class="pill" href="../roast-co/index.html?lang=en">Open the interactive demo</a></p>
+</div></article>
+</div></section>
+</main>
+<footer class="wrap footer"><strong>Afaf Qerrouech</strong><a href="index.html">Back to the portfolio</a></footer>
+</body></html>
