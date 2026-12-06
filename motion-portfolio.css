@@ -1,3 +1,57 @@
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/instrument-serif-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/instrument-serif-normal-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/instrument-serif-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/space-grotesk-normal-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/space-grotesk-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
   --night: #101a2c;
@@ -84,7 +138,7 @@ a { color: inherit; }
 .feature_image-dream { background: #171410; border-color: #413025; box-shadow: -0.5rem 0.5rem 0 #35261f, -0.54rem 0.54rem 0 #bb9466; }
 .feature_image-dream img { object-position: center 38%; }
 .feature_image-balance { background: #0e1014; border-color: #523e2c; box-shadow: 0.5rem 0.5rem 0 #30251d, 0.54rem 0.54rem 0 #c49357; }
-.feature_image-balance img { object-position: center 12%; }
+.feature_image-balance img { object-fit: contain; }
 .feature_text h3 { margin-top: 0.25rem; font: 600 clamp(2.8rem, 5.5vw, 6.1rem)/0.9 var(--sans); letter-spacing: -0.07em; }
 .feature_balance .feature_text { container-type: inline-size; }
 #work-balance { font-size: min(clamp(2.8rem, 5.5vw, 6.1rem), 16.5cqi); overflow-wrap: anywhere; }
@@ -96,7 +150,7 @@ a { color: inherit; }
 .project_index { padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .project_index a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.9rem; min-height: 4.3rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); text-decoration: none; }
 .project_index strong { font-size: 1.14rem; }
-.project_index span { color: var(--muted); font-size: 0.875rem; }
+.project_index span { color: var(--ink); font-size: 0.875rem; }
 .project_index a:hover strong { text-decoration: underline; text-underline-offset: 0.24em; }
 .profile_grid .eyebrow { margin-bottom: 0.85rem; }
 .profile .display em, .practice .display em { color: var(--peach); }
@@ -127,6 +181,7 @@ a { color: inherit; }
   .hero_grid { padding-top: 2.65rem; }
   .hero h1 { font-size: clamp(4.55rem, 15.5vw, 8rem); }
   .hero_plate { aspect-ratio: 1.22; }
+  .feature_image-balance { aspect-ratio: 1440 / 1155; }
   .portrait { width: 78%; margin-block-end: -28%; }
   :is(.feature_chic, .feature_dream) :is(.feature_image, .feature_text) { grid-column: auto; grid-row: auto; }
   .feature_text p:not(.eyebrow) { max-width: 35rem; }
@@ -136,5 +191,8 @@ a { color: inherit; }
   .hero h1 { font-size: clamp(3.75rem, 15vw, 5.3rem); }
   .topbar_inner { min-height: 4.1rem; }
   .contact .display { font-size: clamp(2.75rem, 12vw, 3.35rem); }
+}
+@media (min-width: 761px) and (max-height: 700px) {
+  .feature_image-balance { max-block-size: calc(100svh - 6rem); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
