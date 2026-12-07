@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="{{taal:htmlLang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2c" />
+    <meta
+      name="description"
+      content="{{t:portfolio-van-afaf-qerrouech-webontwikke}}"
+    />
+    <title>{{t:afaf-qerrouech-webportfolio-2}}</title>
+    <link
+      rel="icon"
+      href="{{pad}}assets/aq-logo-icon.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link rel="stylesheet" href="{{pad}}gedeeld.css" />
+    <link rel="stylesheet" href="{{pad}}style.css?v=2" />
+    <link rel="stylesheet" href="{{pad}}motion-cases.css?v=2" />
+    <link rel="stylesheet" href="{{pad}}portfolio-nav.css?v=3" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
+    ></script>
+    <script type="module" src="{{pad}}dist/paginas/projecten.js?v=3"></script>
+    <!-- alternates -->
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="{{site}}/projecten"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="{{site}}/en/projecten"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="{{site}}/fr/projecten"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="{{site}}/projecten"
+    />
+  </head>
+  <body class="motion-case-page">
+    <a class="skip" href="#werk">{{t:ga-naar-het-werk}}</a>
+    <header class="portfolio-nav" id="boven">
+      <div class="wrap site-head">
+        <a class="wordmark case-brand" href="index.html"
+          ><img
+            src="{{pad}}assets/aq-logo-192.webp"
+            srcset="{{pad}}assets/aq-logo-96.webp 96w, {{pad}}assets/aq-logo-192.webp 192w"
+            sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px"
+            width="256"
+            height="256"
+            alt="Afaf Qerrouech · Portfolio"
+        /></a>
+        <nav class="case-main-nav" aria-label="{{t:hoofdnavigatie}}">
+          <a href="#overzicht">{{t:projecten}}</a
+          ><a href="index.html#profiel">{{t:profiel}}</a
+          ><a href="index.html#contact">Contact</a>
+        </nav>
+        <!-- languages -->
+        <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
+          <a
+            href="{{pad}}projecten.html"
+            lang="nl"
+            hreflang="nl"
+            aria-label="NL Nederlands"{{huidig:nl}}
+            >NL</a
+          ><a
+            href="{{pad}}en/projecten.html"
+            lang="en"
+            hreflang="en"
+            aria-label="EN English"{{huidig:en}}
+            >EN</a
+          ><a
+            href="{{pad}}fr/projecten.html"
+            lang="fr"
+            hreflang="fr"
+            aria-label="FR Français"{{huidig:fr}}
+            >FR</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section
+        class="hero wrap case-hero turn-stage"
+        data-motion-section
+        aria-labelledby="intro-title"
+      >
+        <div class="hero-copy" data-turn="title">
+          <p class="label">
+            <span class="status"></span> Portfolio / Afaf Qerrouech
+          </p>
+          <h1 id="intro-title">{{t:van-idee}}<br />{{t:naar-werk}}<span>.</span></h1>
+          <p class="hero-lead">
+            {{t:wat-ik-per-project-wilde}}
+          </p>
+          <a class="pill" href="#overzicht">{{t:naar-het-overzicht}}</a>
+        </div>
+        <figure class="hero-figure" data-turn="right">
+          <img
+            src="{{pad}}assets/melt-laptop.webp"
+            width="850"
+            height="1512"
+            alt="{{t:melt-op-een-laptop-in}}"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>{{t:uitgelicht-project}}</span><strong>MELT.</strong>
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="work"
+        data-motion-section
+        id="werk"
+        aria-labelledby="werk-title"
+      >
+        <div class="wrap work-head turn-stage" id="overzicht">
+          <p class="label">{{t:portfolio-projecten}}</p>
+          <h2 id="werk-title" data-turn="type-left">
+            {{t:geselecteerd-werk}}<span>.</span>
+          </h2>
+          <nav class="case-nav" aria-label="{{t:kies-een-project}}">
+            <a href="#melt">MELT.</a><a href="#tamarind">Tamarind</a
+            ><a href="#le-grand-chic">Le Grand Chic</a
+            ><a href="#maandbalans">Maandbalans</a
+            ><a href="#dream-garden">Dream Garden</a
+            ><a href="#roastco">Roast &amp; Co.</a>
+          </nav>
+        </div>
+        <article class="feature" id="melt">
+          <div class="wrap feature-head turn-stage">
+            <div>
+              <p class="label">{{t:interactief-webconcept}}</p>
+              <h3 data-turn="left">MELT<span>.</span></h3>
+            </div>
+            <div>
+              <h4>{{t:van-cacaoboon-tot-chocolade}}</h4>
+              <p>
+                {{t:een-digitaal-merkconcept-waarin-scrollen}}
+              </p>
+            </div>
+          </div>
+          <div
+            class="sequence cocoa"
+            data-sequence
+            data-path="melt"
+            data-count="84"
+            aria-label="{{t:scrollanimatie-van-de-chocoladesite}}"
+          >
+            <div class="pin cocoa-pin">
+              <div class="wrap cocoa-wrap">
+                <div class="demo-label">
+                  <strong>MELT.</strong><span>{{t:interactieve-scene}}</span>
+                </div>
+                <div class="visual">
+                  <img
+                    class="poster"
+                    src="{{pad}}assets/melt/00.webp"
+                    alt="{{t:cacaoboon-op-een-warme-lichte}}"
+                    width="880"
+                    height="495"
+                    loading="lazy"
+                  /><canvas aria-hidden="true" hidden></canvas>
+                </div>
+                <div class="demo-controls">
+                  <label for="cacao-slider">{{t:scroll-of-versleep}}</label
+                  ><input
+                    id="cacao-slider"
+                    type="range"
+                    min="0"
+                    max="83"
+                    value="0"
+                    aria-label="{{t:kies-een-beeld-van-de}}"
+                    hidden
+                  /><span class="counter" aria-hidden="true">01 / 84</span>
+                </div>
+                <div
+                  class="storyboard"
+                  role="group"
+                  aria-label="{{t:kies-een-scene-in-het}}"
+                  hidden
+                >
+                  <button
+                    type="button"
+                    class="shot" data-id="0"
+                    data-frame="0"
+                    aria-label="{{t:cacaoboon}}"
+                    aria-pressed="true"
+                  >
+                    <img
+                      src="{{pad}}assets/melt/00.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>{{t:cacaoboon}}</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="1"
+                    data-frame="8"
+                    aria-label="{{t:openbreken}}"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="{{pad}}assets/melt/08.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>{{t:openbreken}}</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="2"
+                    data-frame="18"
+                    aria-label="{{t:chocolade}}"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="{{pad}}assets/melt/18.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>{{t:chocolade}}</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="3"
+                    data-frame="33"
+                    aria-label="{{t:spiraal}}"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="{{pad}}assets/melt/33.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>{{t:spiraal}}</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="4"
+                    data-frame="56"
+                    aria-label="{{t:praline}}"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="{{pad}}assets/melt/56.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>{{t:praline}}</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="5"
+                    data-frame="83"
+                    aria-label="{{t:eindbeeld}}"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="{{pad}}assets/melt/83.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>{{t:eindbeeld}}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap feature-foot">
+            <div class="case-facts">
+              <div>
+                <h4>{{t:doel}}</h4>
+                <p>
+                  {{t:het-productverhaal-is-de-navigatie}}
+                </p>
+              </div>
+              <div>
+                <h4>{{t:uitwerking}}</h4>
+                <p>
+                  {{t:javascript-koppelt-de-scrollpositie-aan}}
+                </p>
+              </div>
+              <div>
+                <h4>{{t:keuze}}</h4>
+                <p>
+                  {{t:de-website-bepaalt-het-tempo}}
+                </p>
+              </div>
+              <div class="tags">
+                <span>JavaScript</span><span>Canvas</span><span>WebP</span
+                ><span>{{t:responsive}}</span>
+              </div>
+            </div>
+            <details class="reel">
+              <summary>{{t:bekijk-de-laptopreel}}</summary>
+              <video
+                controls
+                playsinline
+                preload="none"
+                aria-label="{{t:laptopreel-van-melt}}"
+                data-src="{{pad}}assets/melt-reel.mp4"
+              ></video>
+            </details>
+          </div>
+        </article>
+        <div class="wrap journal" id="meer">
+          <article class="entry turn-stage" id="tamarind">
+            <div class="entry-media tamarind-media" data-turn="left">
+              <img
+                src="{{pad}}assets/tamarind-wok.webp"
+                width="900"
+                height="1350"
+                alt="{{t:noedels-en-garnalen-vliegen-omhoog}}"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="entry-copy">
+              <p class="label">{{t:webpresentatie-reel-2}}</p>
+              <h3>Tamarind</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>{{t:doel}}</h4>
+                  <p>
+                    {{t:de-bestaande-website-tonen-in}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:uitwerking}}</h4>
+                  <p>
+                    {{t:ik-werkte-met-een-opname}}
+                  </p>
+                </div>
+              </div>
+              <details class="reel">
+                <summary>{{t:bekijk-de-tamarind-reel}}</summary>
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  aria-label="{{t:verticale-reel-van-tamarind}}"
+                  data-src="{{pad}}assets/tamarind-reel.mp4"
+                ></video>
+              </details>
+            </div>
+          </article>
+          <article class="entry lgc-entry turn-stage" id="le-grand-chic">
+            <figure class="case-shot" data-turn="right">
+              <img
+                src="{{pad}}assets/le-grand-chic-journey.webp"
+                width="1600"
+                height="761"
+                alt="{{t:tenues-de-soiree-en-de}}"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{{t:module-05-tenues-de-soiree}}</figcaption>
+            </figure>
+            <div class="entry-copy">
+              <p class="label">{{t:frontend-motionprototype-2}}</p>
+              <h3>Le Grand Chic</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>{{t:doel}}</h4>
+                  <p>
+                    {{t:een-franse-website-ontwerpen-die}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:ontwerp}}</h4>
+                  <p>
+                    {{t:de-modules-krijgen-elk-een}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:interactie}}</h4>
+                  <p>
+                    {{t:de-startpagina-is-opgezet-rond}}
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>HTML</span><span>CSS</span><span>Three.js</span
+                ><span>GSAP</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="entry turn-stage"
+            id="maandbalans"
+            aria-labelledby="maandbalans-titel"
+          >
+            <figure class="entry-media balance-app" data-turn="hinge">
+              <a href="{{pad}}assets/maandbalans-dashboard.png"
+                ><img
+                  src="{{pad}}assets/maandbalans-dashboard.png"
+                  width="1440"
+                  height="1155"
+                  alt="{{t:maandbalans-dashboard-met-maandtotalen-c}}"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption>{{t:dashboard-met-fictieve-gegevens}}</figcaption>
+            </figure>
+            <div class="entry-copy">
+              <p class="label">{{t:webapp-teamproject-bij-syntra-west}}</p>
+              <h3 id="maandbalans-titel">Maandbalans</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>{{t:doel}}</h4>
+                  <p>
+                    {{t:samen-met-jens-bouwde-ik}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:wat-de-app-doet}}</h4>
+                  <p>
+                    {{t:je-registreert-inkomsten-en-uitgaven}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:budgetbewaking}}</h4>
+                  <p>
+                    {{t:vanaf-80-geeft-de-app}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:technische-opbouw}}</h4>
+                  <p>
+                    {{t:onze-typescript-frontend-gebruikt-supaba}}
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>TypeScript</span><span>Tailwind CSS</span><span>Vite</span
+                ><span>Supabase</span><span>PostgreSQL</span>
+              </div>
+              <p>
+                <a href="https://afafqerrouch.github.io/maandbalans-v2/"
+                  >{{t:bekijk-de-maandbalans-projectsite}}</a
+                >
+              </p>
+              <figure class="case-shot">
+                <a href="{{pad}}assets/maandbalans-budgetmelding.png"
+                  ><img
+                    src="{{pad}}assets/maandbalans-budgetmelding.png"
+                    width="1440"
+                    height="900"
+                    alt="{{t:bevestigingsvenster-dat-toont-hoeveel-ee}}"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  {{t:bevestiging-bij-een-budgetoverschrijding}}
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+          <article
+            class="entry turn-stage"
+            id="dream-garden"
+            aria-labelledby="dream-title"
+          >
+            <div class="entry-media dream-art" data-turn="dream">
+              <img
+                src="{{pad}}assets/dream-garden-lookbook.webp"
+                srcset="{{pad}}assets/dream-garden-lookbook-klein.webp 724w, {{pad}}assets/dream-garden-lookbook.webp 1448w"
+                sizes="(max-width: 760px) 90vw, 48vw"
+                width="1448"
+                height="1086"
+                alt="{{t:twee-modellen-in-gebloemde-kleding-2}}"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="entry-copy">
+              <p class="label">{{t:motionstudie-interactief-lookbook-2}}</p>
+              <h3 id="dream-title">HIJOY — Dream Garden</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>{{t:doel}}</h4>
+                  <p>
+                    {{t:onderzoeken-hoe-je-met-scrollbeweging}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:uitwerking}}</h4>
+                  <p>
+                    {{t:het-lookbook-blijft-tijdens-het}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:overgang}}</h4>
+                  <p>
+                    {{t:een-bloem-met-een-oog}}
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>JavaScript</span><span>GSAP</span
+                ><span>ScrollTrigger</span><span>Tailwind CSS</span>
+              </div>
+              <figure class="case-shot">
+                <img
+                  src="{{pad}}assets/dream-garden-oogbloem.webp"
+                  width="724"
+                  height="543"
+                  alt="{{t:koraalkleurige-bloem-met-een-oog}}"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{{t:de-overgang-naar-het-lookbook}}</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article
+            class="entry turn-stage"
+            id="roastco"
+            aria-labelledby="roast-title"
+          >
+            <figure class="case-shot" data-turn="left">
+              <img
+                src="{{pad}}assets/roast-co-cover.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt="{{t:een-geroosterde-koffieboon-tegen-een}}"
+              />
+              <figcaption>{{t:openingsbeeld-van-de-scrollintro}}</figcaption>
+            </figure>
+            <div class="entry-copy">
+              <p class="label">{{t:frontend-schoolproject}}</p>
+              <h3 id="roast-title">Roast &amp; Co.</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>{{t:doel}}</h4>
+                  <p>
+                    {{t:een-interactieve-website-voor-een}}
+                  </p>
+                </div>
+                <div>
+                  <h4>{{t:uitwerking}}</h4>
+                  <p>
+                    {{t:gsap-scrolltrigger-koppelt-de-scrollposi}}
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>JavaScript</span><span>GSAP</span
+                ><span>ScrollTrigger</span><span>Lenis</span
+                ><span>Tailwind CSS</span>
+              </div>
+              <p>
+                <a class="pill" href="{{pad}}roast-co/index.html{{taal:roastcoParameter}}"
+                  >{{t:open-de-interactieve-demo-engels}}</a
+                >
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <strong>Afaf Qerrouech</strong
+      ><a href="index.html">{{t:terug-naar-portfolio}}</a>
+    </footer>
+  </body>
+</html>

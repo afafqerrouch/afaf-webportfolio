@@ -145,7 +145,7 @@
         <div class="story-stage">
           <!-- Tekstlaag: gewone HTML (onderste laag) -->
           <div class="story-text">
-            <article class="story-panel story-panel--hero" data-panel="0">
+            <article class="story-panel story-panel--hero" data-id="0">
               <img
                 class="story-still"
                 src="assets/seq/v1/v01/frame_0000.webp"
@@ -169,7 +169,7 @@
               </div>
             </article>
 
-            <article class="story-panel" data-panel="1">
+            <article class="story-panel" data-id="1">
               <img
                 class="story-still"
                 src="assets/seq/v2/v02/frame_0047.webp"
@@ -201,7 +201,7 @@
               </div>
             </article>
 
-            <article class="story-panel" data-panel="2">
+            <article class="story-panel" data-id="2">
               <img
                 class="story-still"
                 src="assets/seq/v3/v03/frame_0047.webp"
@@ -223,7 +223,7 @@
               </div>
             </article>
 
-            <article class="story-panel story-panel--right" data-panel="3">
+            <article class="story-panel story-panel--right" data-id="3">
               <img
                 class="story-still"
                 src="assets/seq/v5/v05/frame_0047.webp"
@@ -271,6 +271,7 @@
           <ul class="story-labels" aria-hidden="true">
             <li
               class="story-label"
+              data-id="0"
               data-r="-10"
               style="--x: 9%; --y: 14%; --xm: 16%; --ym: 6%"
             >
@@ -278,6 +279,7 @@
             </li>
             <li
               class="story-label story-label--dark"
+              data-id="1"
               data-r="8"
               style="--x: 27%; --y: 29%; --xm: 60%; --ym: 12%"
             >
@@ -285,6 +287,7 @@
             </li>
             <li
               class="story-label story-label--tan"
+              data-id="2"
               data-r="-5"
               style="--x: 6%; --y: 45%; --xm: 10%; --ym: 28%"
             >
@@ -292,6 +295,7 @@
             </li>
             <li
               class="story-label story-label--tan"
+              data-id="3"
               data-r="6"
               style="--x: 22%; --y: 58%; --xm: 66%; --ym: 32%"
             >
@@ -299,6 +303,7 @@
             </li>
             <li
               class="story-label"
+              data-id="4"
               data-r="14"
               style="--x: 11%; --y: 72%; --xm: 14%; --ym: 44%"
             >
@@ -308,10 +313,10 @@
 
           <!-- Voortgang: één stip per scène, links -->
           <ol class="story-dots" aria-hidden="true">
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
+            <li data-id="0"></li>
+            <li data-id="1"></li>
+            <li data-id="2"></li>
+            <li data-id="3"></li>
           </ol>
         </div>
       </section>
@@ -564,7 +569,7 @@
               class="tab"
               id="coffee-tab"
               type="button"
-              role="tab"
+              role="tab" data-id="0"
               aria-controls="coffee-pane"
               aria-selected="true"
             >
@@ -574,7 +579,7 @@
               class="tab"
               id="tea-tab"
               type="button"
-              role="tab"
+              role="tab" data-id="1"
               aria-controls="tea-pane"
               aria-selected="false"
             >
@@ -584,7 +589,7 @@
               class="tab"
               id="bakery-tab"
               type="button"
-              role="tab"
+              role="tab" data-id="2"
               aria-controls="bakery-pane"
               aria-selected="false"
             >
@@ -1284,9 +1289,7 @@
       defer
       src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"
     ></script>
-    <!-- Bestaande interactie (mobiel menu) -->
-    <script defer src="js/navigatie.min.js?v=19"></script>
-    <!-- Scroll-story -->
-    <script defer src="js/main2.js?v=30"></script>
+    <!-- Alle eigen code (TypeScript, gebouwd naar dist/) -->
+    <script type="module" src="../dist/paginas/roastco.js?v=31"></script>
   </body>
 </html>

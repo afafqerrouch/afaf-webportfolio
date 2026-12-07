@@ -1,167 +1,430 @@
 <!doctype html>
+<!-- Gegenereerd door "npm run build:html". Pas html/sjablonen/ of html/vertalingen/ aan, niet dit bestand. -->
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Afaf Qerrouech, développeuse full stack en formation. Découvrez mes projets de développement web, d’animation au défilement et d’applications web.">
-  <meta name="theme-color" content="#101a2c">
-  <meta property="og:title" content="Afaf Qerrouech · Portfolio web">
-  <meta property="og:description" content="Sites interactifs, animations au défilement et applications web par Afaf Qerrouech.">
-  <title>Afaf Qerrouech · Développement web</title>
-  <link rel="alternate" hreflang="nl" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/">
-<link rel="alternate" hreflang="en" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/en/">
-<link rel="alternate" hreflang="fr" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/fr/">
-<link rel="alternate" hreflang="x-default" href="https://afaf-portfolio.thrivingflamingo32.chatgpt.site/">
-  <link rel="icon" href="../assets/aq-logo-icon.png" type="image/png" sizes="96x96">
-  <link rel="stylesheet" href="../motion-portfolio.css?v=3">
-  <link rel="stylesheet" href="../portfolio-nav.css?v=2">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-  <script defer src="../motion-portfolio.js?v=2"></script>
-</head>
-<body id="boven">
-  <a class="skip-link" href="#inhoud">Aller au contenu</a>
-  <header class="topbar portfolio-nav">
-    <div class="shell topbar_inner">
-      <a class="brand" href="#boven"><img class="brand_logo" src="../assets/aq-logo-192.webp" srcset="../assets/aq-logo-96.webp 96w, ../assets/aq-logo-192.webp 192w" sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px" width="256" height="256" alt="Afaf Qerrouech · Portfolio"></a>
-      <nav class="topbar_nav" aria-label="Navigation principale">
-        <a href="#werk">Projets</a><a href="#profiel">À propos</a><a href="#contact">Contact</a>
-      </nav>
-      <nav class="language-switch" aria-label="Choisir une langue" dir="ltr"><a href="../index.html" lang="nl" hreflang="nl" aria-label="NL Nederlands">NL</a><a href="../en/index.html" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="../fr/index.html" lang="fr" hreflang="fr" aria-label="FR Français" aria-current="true">FR</a></nav>
-    </div>
-  </header>
-
-  <main id="inhoud" tabindex="-1">
-    <section class="hero dark" aria-labelledby="cover-title" data-motion-section>
-      <div class="shell hero_grid">
-        <div class="hero_copy" data-hero-copy>
-          <p class="eyebrow hero_role">Développeuse full stack en formation</p>
-          <h1 id="cover-title"><span>Afaf</span><em>Qerrouech</em></h1>
-          <p class="hero_lead">Je crée des sites interactifs avec le souci du design et je développe des applications web dont les données sont soigneusement structurées.</p>
-          <a class="pill pill_peach" href="#werk">Voir mes projets</a>
-        </div>
-        <div class="hero_media turn-stage">
-          <figure class="hero_plate" data-hero-turn>
-            <div class="hero_orbit" aria-hidden="true"></div>
-            <img class="portrait" src="../assets/afaf-portret-809.webp" srcset="../assets/afaf-portret-384.webp 384w, ../assets/afaf-portret-544.webp 544w, ../assets/afaf-portret-809.webp 809w" sizes="(max-width: 760px) 70vw, (max-width: 1600px) 31vw, 499px" width="809" height="1013" fetchpriority="high" alt="Portrait d’Afaf Qerrouech">
-          </figure>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Afaf Qerrouech, développeuse full stack en formation. Découvrez mes projets de développement web, d’animation au défilement et d’applications web."
+    />
+    <meta name="theme-color" content="#101a2c" />
+    <meta property="og:title" content="Afaf Qerrouech · Portfolio web" />
+    <meta
+      property="og:description"
+      content="Sites interactifs, animations au défilement et applications web par Afaf Qerrouech."
+    />
+    <title>Afaf Qerrouech · Développement web</title>
+    <!-- alternates -->
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://afaftech.be/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://afaftech.be/en/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://afaftech.be/fr/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://afaftech.be/"
+    />
+    <link
+      rel="icon"
+      href="../assets/aq-logo-icon.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link rel="stylesheet" href="../gedeeld.css" />
+    <link rel="stylesheet" href="../motion-portfolio.css?v=4" />
+    <link rel="stylesheet" href="../portfolio-nav.css?v=3" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
+    ></script>
+    <script type="module" src="../dist/paginas/home.js?v=3"></script>
+  </head>
+  <body id="boven">
+    <a class="skip-link" href="#inhoud">Aller au contenu</a>
+    <header class="topbar portfolio-nav">
+      <div class="shell topbar_inner">
+        <a class="brand" href="#boven"
+          ><img
+            class="brand_logo"
+            src="../assets/aq-logo-192.webp"
+            srcset="../assets/aq-logo-96.webp 96w, ../assets/aq-logo-192.webp 192w"
+            sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px"
+            width="256"
+            height="256"
+            alt="Afaf Qerrouech · Portfolio"
+        /></a>
+        <nav class="topbar_nav" aria-label="Navigation principale">
+          <a href="projecten.html">Projets</a><a href="#profiel">À propos</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <!-- languages -->
+        <nav class="language-switch" aria-label="Choisir une langue" dir="ltr">
+          <a
+            href="../index.html"
+            lang="nl"
+            hreflang="nl"
+            aria-label="NL Nederlands"
+            >NL</a
+          ><a
+            href="../en/index.html"
+            lang="en"
+            hreflang="en"
+            aria-label="EN English"
+            >EN</a
+          ><a
+            href="../fr/index.html"
+            lang="fr"
+            hreflang="fr"
+            aria-label="FR Français" aria-current="true"
+            >FR</a
+          >
+        </nav>
       </div>
-      <div class="shell hero_tail">
-        <a href="projecten.html#melt" class="hero_feature"><img src="../assets/melt-turn-cover-160.webp" width="160" height="90" loading="lazy" alt=""><span class="hero_feature_text"><strong>MELT.</strong><span>Découvrir le projet interactif</span></span></a>
-      </div>
-    </section>
+    </header>
 
-    <section class="work shell" id="werk" aria-labelledby="work-title" data-motion-section>
-      <header class="section_head turn-stage">
-        <div data-turn="title">
-          <p class="eyebrow">Portfolio 2026</p>
-          <h2 class="display" id="work-title">Projets <em>choisis</em></h2>
+    <main id="inhoud" tabindex="-1">
+      <section
+        class="hero dark"
+        aria-labelledby="cover-title"
+        data-motion-section
+      >
+        <div class="shell hero_grid">
+          <div class="hero_copy" data-hero-copy>
+            <p class="eyebrow hero_role">Développeuse full stack en formation</p>
+            <h1 id="cover-title"><span>Afaf</span><em>Qerrouech</em></h1>
+            <p class="hero_lead">
+              Je crée des sites interactifs avec le souci du design et je développe des applications web dont les données sont soigneusement structurées.
+            </p>
+            <a class="pill pill_peach" href="#werk">Voir mes projets</a>
+          </div>
+          <div class="hero_media turn-stage">
+            <figure class="hero_plate" data-hero-turn>
+              <div class="hero_orbit" aria-hidden="true"></div>
+              <img
+                class="portrait"
+                src="../assets/afaf-portret-809.webp"
+                srcset="../assets/afaf-portret-384.webp 384w, ../assets/afaf-portret-544.webp 544w, ../assets/afaf-portret-809.webp 809w"
+                sizes="(max-width: 760px) 70vw, (max-width: 1600px) 31vw, 499px"
+                width="809"
+                height="1013"
+                fetchpriority="high"
+                alt="Portrait d’Afaf Qerrouech"
+              />
+            </figure>
+          </div>
         </div>
-        <p>De la présentation de produit animée au défilement au modèle de données relationnel, chaque projet explique les choix que j’ai faits.</p>
-      </header>
-
-      <article class="feature feature_melt turn-stage" aria-labelledby="work-melt">
-        <a class="feature_image feature_image-melt" href="projecten.html#melt" aria-label="Voir le projet MELT." data-turn="left">
-          <img src="../assets/melt-turn-cover.webp" srcset="../assets/melt-turn-cover-500.webp 500w, ../assets/melt-turn-cover.webp 880w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px" width="880" height="495" loading="lazy" decoding="async" alt="Chocolat et caramel dans le récit MELT. animé au défilement">
-        </a>
-        <div class="feature_text">
-          <p class="eyebrow">Front-end · Animation au défilement</p>
-          <h3 id="work-melt">MELT.</h3>
-          <p>De la fève de cacao au chocolat, le défilement permet de choisir l’image à afficher.</p>
-          <a class="text-link" href="projecten.html#melt">Découvrir le projet interactif</a>
+        <div class="shell hero_tail">
+          <a href="projecten.html#melt" class="hero_feature"
+            ><img
+              src="../assets/melt-turn-cover-160.webp"
+              width="160"
+              height="90"
+              loading="lazy"
+              alt=""
+            /><span class="hero_feature_text"
+              ><strong>MELT.</strong
+              ><span>Découvrir le projet interactif</span></span
+            ></a
+          >
         </div>
-      </article>
+      </section>
 
-      <article class="feature feature_chic turn-stage" aria-labelledby="work-chic">
-        <a class="feature_image feature_image-chic" href="projecten.html#le-grand-chic" aria-label="Voir le projet Le Grand Chic" data-turn="right">
-          <img src="../assets/le-grand-chic-journey.webp" srcset="../assets/le-grand-chic-journey-500.webp 500w, ../assets/le-grand-chic-journey-960.webp 960w, ../assets/le-grand-chic-journey.webp 1600w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px" width="1600" height="761" loading="lazy" decoding="async" alt="Tenues de soirée et livres de patronage colorés du Grand Chic">
-        </a>
-        <div class="feature_text">
-          <p class="eyebrow">Front-end · Prototype animé</p>
-          <h3 id="work-chic">Le Grand Chic</h3>
-          <p>Un prototype francophone consacré au patronage. Chacun des six modules possède sa couleur, son livre et sa place dans la scène 3D.</p>
-          <a class="text-link" href="projecten.html#le-grand-chic">Voir le projet</a>
-        </div>
-      </article>
-
-      <article class="feature feature_balance turn-stage" aria-labelledby="work-balance">
-        <a class="feature_image feature_image-balance" href="projecten.html#maandbalans" aria-label="Voir le projet Maandbalans" data-turn="hinge">
-          <img src="../assets/maandbalans-dashboard-1440.webp" srcset="../assets/maandbalans-dashboard-480.webp 480w, ../assets/maandbalans-dashboard-960.webp 960w, ../assets/maandbalans-dashboard-1440.webp 1440w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 44vw, 700px" width="1440" height="1155" loading="lazy" decoding="async" alt="Tableau de bord Maandbalans présentant le solde, les budgets par catégorie et les dépenses avec des données fictives">
-        </a>
-        <div class="feature_text">
-          <p class="eyebrow">Application web · Projet d’équipe à Syntra West</p>
-          <h3 id="work-balance">Maandbalans</h3>
-          <p>Un outil de gestion du budget que j’ai créé avec Jens. Il permet de suivre les revenus, les dépenses et les budgets par catégorie. Une alerte s’affiche dès que 80 % du budget est utilisé.</p>
-          <a class="text-link" href="projecten.html#maandbalans">Voir le projet</a>
-        </div>
-      </article>
-
-      <article class="feature feature_dream turn-stage" aria-labelledby="work-dream">
-        <a class="feature_image feature_image-dream" href="projecten.html#dream-garden" aria-label="Voir le projet Dream Garden" data-turn="dream">
-          <img src="../assets/dream-garden-lookbook.webp" srcset="../assets/dream-garden-lookbook-500.webp 500w, ../assets/dream-garden-lookbook-800.webp 800w, ../assets/dream-garden-lookbook.webp 1448w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px" width="1448" height="1086" loading="lazy" decoding="async" alt="Deux mannequins en tenues fleuries près d’un fauteuil en velours">
-        </a>
-        <div class="feature_text">
-          <p class="eyebrow">Étude d’animation · Lookbook interactif</p>
-          <h3 id="work-dream">Dream Garden</h3>
-          <p>Un lookbook qui présente trois tenues au fil du défilement. L’image, le titre et les détails des vêtements composent chaque scène.</p>
-          <a class="text-link" href="projecten.html#dream-garden">Voir le projet</a>
-        </div>
-      </article>
-
-      <article class="feature turn-stage" aria-labelledby="work-roast">
-        <a class="feature_image" href="projecten.html#roastco" aria-label="Voir le projet Roast &amp; Co." data-turn="left">
-          <img src="../assets/roast-co-cover.webp" srcset="../assets/roast-co-cover-500.webp 500w, ../assets/roast-co-cover.webp 1280w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px" width="1280" height="720" loading="lazy" decoding="async" alt="Un grain de café torréfié sur un fond clair aux tons chauds">
-        </a>
-        <div class="feature_text">
-          <p class="eyebrow">Front-end · Animation au défilement</p>
-          <h3 id="work-roast">Roast &amp; Co.</h3>
-          <p>Un site pour un café fictif à Gand. En faisant défiler la page, on suit le parcours d’un grain de café jusqu’à la tasse.</p>
-          <a class="text-link" href="projecten.html#roastco">Voir le projet</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="more" id="meer" aria-labelledby="more-title" data-motion-section>
-      <div class="shell more_grid turn-stage">
-        <h2 class="display" id="more-title" data-turn="type-left">Autres <em>projets</em></h2>
-        <ul class="project_index" role="list" data-turn="hinge">
-          <li><a href="projecten.html#tamarind"><strong>Tamarind</strong><span>Présentation de site · Vidéo courte</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="profile dark" id="profiel" aria-labelledby="profile-title" data-motion-section>
-      <div class="shell profile_grid turn-stage">
-        <header data-turn="title">
-          <p class="eyebrow">Afaf Qerrouech</p>
-          <h2 class="display" id="profile-title">À <em>propos</em></h2>
+      <section
+        class="work shell"
+        id="werk"
+        aria-labelledby="work-title"
+        data-motion-section
+      >
+        <header class="section_head turn-stage">
+          <div data-turn="title">
+            <p class="eyebrow">Portfolio 2026</p>
+            <h2 class="display" id="work-title">Projets <em>choisis</em></h2>
+          </div>
+          <p>
+            De la présentation de produit animée au défilement au modèle de données relationnel, chaque projet explique les choix que j’ai faits.
+          </p>
         </header>
-        <div class="profile_copy">
-          <p class="profile_lead">De la première interaction aux données derrière l’écran.</p>
-          <p>Je suis une formation de développeuse full stack à Syntra West. Je me concentre sur le front-end et l’interaction, tout en apprenant comment les comptes, les données et la base de données s’articulent derrière une interface.</p>
-          <p>Je souhaite rejoindre une équipe en tant que développeuse junior pour progresser à la fois en design et en développement.</p>
-        </div>
-      </div>
-    </section>
 
-    <section class="practice dark" id="werkwijze" aria-labelledby="practice-title" data-motion-section>
-      <div class="shell practice_grid turn-stage">
-        <h2 class="display" id="practice-title" data-turn="type-right">Ma façon de <em>travailler</em></h2>
-        <div class="practice_note" data-turn="right">
-          <p>Je commence par définir ce que la personne qui visite le site doit pouvoir faire. Je crée ensuite un prototype, je le teste sur plusieurs tailles d’écran et je l’ajuste selon les résultats.</p>
-          <ul class="skills" role="list" aria-label="Technologies"><li>HTML &amp; CSS</li><li>JavaScript</li><li>TypeScript</li><li>Tailwind CSS</li><li>GSAP</li><li>SQL</li><li>Git</li></ul>
-        </div>
-      </div>
-    </section>
+        <article
+          class="feature feature_melt turn-stage"
+          aria-labelledby="work-melt"
+        >
+          <a
+            class="feature_image feature_image-melt"
+            href="projecten.html#melt"
+            aria-label="Voir le projet MELT."
+            data-turn="left"
+          >
+            <img
+              src="../assets/melt-turn-cover.webp"
+              srcset="../assets/melt-turn-cover-500.webp 500w, ../assets/melt-turn-cover.webp 880w"
+              sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
+              width="880"
+              height="495"
+              loading="lazy"
+              decoding="async"
+              alt="Chocolat et caramel dans le récit MELT. animé au défilement"
+            />
+          </a>
+          <div class="feature_text">
+            <p class="eyebrow">Front-end · Animation au défilement</p>
+            <h3 id="work-melt">MELT.</h3>
+            <p>
+              De la fève de cacao au chocolat, le défilement permet de choisir l’image à afficher.
+            </p>
+            <a class="text-link" href="projecten.html#melt"
+              >Découvrir le projet interactif</a
+            >
+          </div>
+        </article>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title" data-motion-section>
-      <div class="shell contact_grid turn-stage">
-        <div data-turn="title"><p class="eyebrow">Contact</p><h2 class="display" id="contact-title">Faisons <em>connaissance.</em></h2></div>
-        <div class="contact_copy" data-turn="hinge"><p>Vous cherchez une développeuse junior attentive au design front-end et aux interactions ?</p><a class="text-link" href="mailto:afaf_haifawehbe@hotmail.fr">afaf_haifawehbe@hotmail.fr</a></div>
+        <article
+          class="feature feature_chic turn-stage"
+          aria-labelledby="work-chic"
+        >
+          <a
+            class="feature_image feature_image-chic"
+            href="projecten.html#le-grand-chic"
+            aria-label="Voir le projet Le Grand Chic"
+            data-turn="right"
+          >
+            <img
+              src="../assets/le-grand-chic-journey.webp"
+              srcset="../assets/le-grand-chic-journey-500.webp 500w, ../assets/le-grand-chic-journey-960.webp 960w, ../assets/le-grand-chic-journey.webp 1600w"
+              sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
+              width="1600"
+              height="761"
+              loading="lazy"
+              decoding="async"
+              alt="Tenues de soirée et livres de patronage colorés du Grand Chic"
+            />
+          </a>
+          <div class="feature_text">
+            <p class="eyebrow">Front-end · Prototype animé</p>
+            <h3 id="work-chic">Le Grand Chic</h3>
+            <p>
+              Un prototype francophone consacré au patronage. Chacun des six modules possède sa couleur, son livre et sa place dans la scène 3D.
+            </p>
+            <a class="text-link" href="projecten.html#le-grand-chic"
+              >Voir le projet</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="feature feature_balance turn-stage"
+          aria-labelledby="work-balance"
+        >
+          <a
+            class="feature_image feature_image-balance"
+            href="projecten.html#maandbalans"
+            aria-label="Voir le projet Maandbalans"
+            data-turn="hinge"
+          >
+            <img
+              src="../assets/maandbalans-dashboard-1440.webp"
+              srcset="../assets/maandbalans-dashboard-480.webp 480w, ../assets/maandbalans-dashboard-960.webp 960w, ../assets/maandbalans-dashboard-1440.webp 1440w"
+              sizes="(max-width: 760px) 90vw, (max-width: 1600px) 44vw, 700px"
+              width="1440"
+              height="1155"
+              loading="lazy"
+              decoding="async"
+              alt="Tableau de bord Maandbalans présentant le solde, les budgets par catégorie et les dépenses avec des données fictives"
+            />
+          </a>
+          <div class="feature_text">
+            <p class="eyebrow">Application web · Projet d’équipe à Syntra West</p>
+            <h3 id="work-balance">Maandbalans</h3>
+            <p>
+              Un outil de gestion du budget que j’ai créé avec Jens. Il permet de suivre les revenus, les dépenses et les budgets par catégorie. Une alerte s’affiche dès que 80 % du budget est utilisé.
+            </p>
+            <a class="text-link" href="projecten.html#maandbalans"
+              >Voir le projet</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="feature feature_dream turn-stage"
+          aria-labelledby="work-dream"
+        >
+          <a
+            class="feature_image feature_image-dream"
+            href="projecten.html#dream-garden"
+            aria-label="Voir le projet Dream Garden"
+            data-turn="dream"
+          >
+            <img
+              src="../assets/dream-garden-lookbook.webp"
+              srcset="../assets/dream-garden-lookbook-500.webp 500w, ../assets/dream-garden-lookbook-800.webp 800w, ../assets/dream-garden-lookbook.webp 1448w"
+              sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
+              width="1448"
+              height="1086"
+              loading="lazy"
+              decoding="async"
+              alt="Deux mannequins en tenues fleuries près d’un fauteuil en velours"
+            />
+          </a>
+          <div class="feature_text">
+            <p class="eyebrow">Étude d’animation · Lookbook interactif</p>
+            <h3 id="work-dream">Dream Garden</h3>
+            <p>
+              Un lookbook qui présente trois tenues au fil du défilement. L’image, le titre et les détails des vêtements composent chaque scène.
+            </p>
+            <a class="text-link" href="projecten.html#dream-garden"
+              >Voir le projet</a
+            >
+          </div>
+        </article>
+
+        <article class="feature turn-stage" aria-labelledby="work-roast">
+          <a
+            class="feature_image"
+            href="projecten.html#roastco"
+            aria-label="Voir le projet Roast &amp; Co."
+            data-turn="left"
+          >
+            <img
+              src="../assets/roast-co-cover.webp"
+              srcset="../assets/roast-co-cover-500.webp 500w, ../assets/roast-co-cover.webp 1280w"
+              sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              alt="Un grain de café torréfié sur un fond clair aux tons chauds"
+            />
+          </a>
+          <div class="feature_text">
+            <p class="eyebrow">Front-end · Animation au défilement</p>
+            <h3 id="work-roast">Roast &amp; Co.</h3>
+            <p>
+              Un site pour un café fictif à Gand. En faisant défiler la page, on suit le parcours d’un grain de café jusqu’à la tasse.
+            </p>
+            <a class="text-link" href="projecten.html#roastco"
+              >Voir le projet</a
+            >
+          </div>
+        </article>
+      </section>
+
+      <section
+        class="more"
+        id="meer"
+        aria-labelledby="more-title"
+        data-motion-section
+      >
+        <div class="shell more_grid turn-stage">
+          <h2 class="display" id="more-title" data-turn="type-left">
+            Autres <em>projets</em>
+          </h2>
+          <ul class="project_index" role="list" data-turn="hinge">
+            <li data-id="0">
+              <a href="projecten.html#tamarind"
+                ><strong>Tamarind</strong><span>Présentation de site · Vidéo courte</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="profile dark"
+        id="profiel"
+        aria-labelledby="profile-title"
+        data-motion-section
+      >
+        <div class="shell profile_grid turn-stage">
+          <header data-turn="title">
+            <p class="eyebrow">Afaf Qerrouech</p>
+            <h2 class="display" id="profile-title">À <em>propos</em></h2>
+          </header>
+          <div class="profile_copy">
+            <p class="profile_lead">
+              De la première interaction aux données derrière l’écran.
+            </p>
+            <p>
+              Je suis une formation de développeuse full stack à Syntra West. Je me concentre sur le front-end et l’interaction, tout en apprenant comment les comptes, les données et la base de données s’articulent derrière une interface.
+            </p>
+            <p>
+              Je souhaite rejoindre une équipe en tant que développeuse junior pour progresser à la fois en design et en développement.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="practice dark"
+        id="werkwijze"
+        aria-labelledby="practice-title"
+        data-motion-section
+      >
+        <div class="shell practice_grid turn-stage">
+          <h2 class="display" id="practice-title" data-turn="type-right">
+            Ma façon de <em>travailler</em>
+          </h2>
+          <div class="practice_note" data-turn="right">
+            <p>
+              Je commence par définir ce que la personne qui visite le site doit pouvoir faire. Je crée ensuite un prototype, je le teste sur plusieurs tailles d’écran et je l’ajuste selon les résultats.
+            </p>
+            <ul class="skills" role="list" aria-label="Technologies">
+              <li>HTML &amp; CSS</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>Tailwind CSS</li>
+              <li>GSAP</li>
+              <li>SQL</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="contact"
+        id="contact"
+        aria-labelledby="contact-title"
+        data-motion-section
+      >
+        <div class="shell contact_grid turn-stage">
+          <div data-turn="title">
+            <p class="eyebrow">Contact</p>
+            <h2 class="display" id="contact-title">
+              Faisons <em>connaissance.</em>
+            </h2>
+          </div>
+          <div class="contact_copy" data-turn="hinge">
+            <p>
+              Vous cherchez une développeuse junior attentive au design front-end et aux interactions ?
+            </p>
+            <a class="text-link" href="mailto:afaf_haifawehbe@hotmail.fr"
+              >afaf_haifawehbe@hotmail.fr</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer dark">
+      <div class="shell footer_inner">
+        <p>Afaf Qerrouech · Portfolio web</p>
+        <a href="#boven">Retour en haut</a>
       </div>
-    </section>
-  </main>
-  <footer class="footer dark"><div class="shell footer_inner"><p>Afaf Qerrouech · Portfolio web</p><a href="#boven">Retour en haut</a></div></footer>
-</body>
+    </footer>
+  </body>
 </html>

@@ -1,17 +1,74 @@
-.motion-case-page, .motion-case-page main { overflow-x: clip; }
-.work-head h2 { width: fit-content; max-width: 100%; }
-.portfolio-nav .site-head { border-bottom: 0; }
-.portfolio-nav .head-label { color: #4c5260; }
-.case-brand { flex: none; }
-.case-brand img { width: clamp(3.45rem, 7vw, 4.65rem); height: auto; }
-.case-shot { margin: 1.2rem 0 0; }
-.case-shot img { display: block; width: 100%; height: auto; border: 1px solid #6c544c; }
-.case-shot figcaption { margin-top: 0.4rem; color: #d3c7c1; font-size: 0.875rem; }
-.tamarind-media { height: auto; min-height: 0; aspect-ratio: 5 / 4; background: #301810; }
-.tamarind-media img { object-position: center 57%; }
-.dream-art { background: #171410; }
-.dream-art img { display: block; width: 100%; height: auto; }
-.balance-app { height: auto; min-height: 0; background: #0e1014; border: 1px solid #574c43; }
-.balance-app img { width: 100%; height: auto; }
-.balance-app figcaption { padding: 0.55rem 0.75rem; color: #d3c7c1; font-size: 0.875rem; }
-@media (max-width: 620px) { .site-head .head-label { display: none; } }
+/* Aanvullingen voor de projectenpagina: logo, schermafdrukken en projectbeelden. */
+
+:root {
+  --schermafdruk-rand: #6c544c;
+  --maandbalans-rand: #574c43;
+  --onderschrift: #d3c7c1;
+  --tamarind-achtergrond: #301810;
+}
+
+.motion-case-page,
+.motion-case-page main {
+  overflow-x: clip;
+}
+.work-head h2 {
+  width: fit-content;
+  max-width: 100%;
+}
+.portfolio-nav .site-head {
+  border-bottom: 0;
+}
+.case-brand {
+  flex: none;
+}
+.case-brand img {
+  width: clamp(3.45rem, 7vw, 4.65rem);
+  height: auto;
+}
+.case-shot {
+  margin: 1.2rem 0 0;
+}
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--schermafdruk-rand);
+}
+.case-shot figcaption,
+.balance-app figcaption {
+  color: var(--onderschrift);
+  font-size: var(--tekst-klein);
+}
+.case-shot figcaption {
+  margin-top: 0.4rem;
+}
+.tamarind-media {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 5 / 4;
+  background: var(--tamarind-achtergrond);
+}
+.tamarind-media img {
+  object-position: center 57%;
+}
+.dream-art {
+  background: var(--dream-achtergrond);
+}
+.dream-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.balance-app {
+  height: auto;
+  min-height: 0;
+  background: var(--maandbalans-achtergrond);
+  border: 1px solid var(--maandbalans-rand);
+}
+.balance-app img {
+  width: 100%;
+  height: auto;
+}
+.balance-app figcaption {
+  padding: 0.55rem 0.75rem;
+}
