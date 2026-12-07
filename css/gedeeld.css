@@ -1,6 +1,6 @@
 /* =========================================================================
    Waarden die op meer dan één pagina terugkomen (index én projecten).
-   Laad dit bestand vóór de andere stylesheets.
+   Wordt als eerste geïmporteerd in css/paginas/*.css.
    ========================================================================= */
 :root {
   /* Navigatiebalk en homepagina */

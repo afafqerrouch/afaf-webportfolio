@@ -20,5 +20,5 @@ export const FRAMEREEKSEN: readonly Framereeks[] = [
 
 /** Verhoog dit getal als je nieuwe frames uploadt: zo laadt de browser ze opnieuw (geen oude cache). */
 export const FRAMES_VERSIE = 28;
-/** Relatief tegenover roast-co/index.html. */
-export const FRAMEMAP = 'assets/seq';
+/** De frames staan in public/roast-co/assets/seq/. */
+export const FRAMEMAP = '/roast-co/assets/seq';

@@ -14,21 +14,21 @@
     <!-- Lettertypes: zelf gehost (geen omweg via Google); de twee die meteen zichtbaar zijn vooraf laden -->
     <link
       rel="preload"
-      href="fonts/BodoniModa-normal.woff2"
+      href="/roast-co/fonts/BodoniModa-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="fonts/Manrope-normal.woff2"
+      href="/roast-co/fonts/Manrope-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <!-- Alle CSS in één geminimaliseerde bundel (Tailwind + lettertypes + scroll-story): npm run build -->
-    <link rel="stylesheet" href="css/app.css?v=19" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" href="/roast-co/favicon.svg" type="image/svg+xml" />
     <!-- Bootstrap Icons: niet-blokkerend laden (iconen verschijnen een fractie later) -->
     <link
       rel="preload"
@@ -45,6 +45,21 @@
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
       />
     </noscript>
+    <!-- GSAP + ScrollTrigger (animatie op scroll) en Lenis (zachte scroll), vaste versies -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"
+    ></script>
+    <!-- Eigen code (TypeScript). Na GSAP en Lenis, want het gebruikt ze meteen. Vite bundelt dit. -->
+    <script type="module" src="../src/paginas/roastco.ts"></script>
   </head>
   <body class="bg-foam font-sans text-ink antialiased">
     <header
@@ -148,7 +163,7 @@
             <article class="story-panel story-panel--hero" data-id="0">
               <img
                 class="story-still"
-                src="assets/seq/v1/v01/frame_0000.webp"
+                src="/roast-co/assets/seq/v1/v01/frame_0000.webp"
                 loading="eager"
                 alt="One roasted coffee bean floating on a cream background"
                 width="1280"
@@ -172,7 +187,7 @@
             <article class="story-panel" data-id="1">
               <img
                 class="story-still"
-                src="assets/seq/v2/v02/frame_0047.webp"
+                src="/roast-co/assets/seq/v2/v02/frame_0047.webp"
                 alt="Coffee pouring from a brass spout into a caramel-coloured pour-over dripper on a glass carafe"
                 width="1280"
                 height="720"
@@ -204,7 +219,7 @@
             <article class="story-panel" data-id="2">
               <img
                 class="story-still"
-                src="assets/seq/v3/v03/frame_0047.webp"
+                src="/roast-co/assets/seq/v3/v03/frame_0047.webp"
                 alt="A glass carafe pouring coffee in a smooth spiral"
                 width="1280"
                 height="720"
@@ -226,7 +241,7 @@
             <article class="story-panel story-panel--right" data-id="3">
               <img
                 class="story-still"
-                src="assets/seq/v5/v05/frame_0047.webp"
+                src="/roast-co/assets/seq/v5/v05/frame_0047.webp"
                 alt="A glass carafe pouring coffee into a stone-grey cup"
                 width="1280"
                 height="720"
@@ -347,7 +362,7 @@
                   width="800"
                   height="600"
                   decoding="async"
-                  src="img/espresso.webp"
+                  src="/roast-co/img/espresso.webp"
                   class="aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105"
                   alt="A cup of espresso seen from above"
                   loading="lazy"
@@ -386,7 +401,7 @@
                   width="800"
                   height="600"
                   decoding="async"
-                  src="img/cappuccino.webp"
+                  src="/roast-co/img/cappuccino.webp"
                   class="aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105"
                   alt="A cappuccino with a latte art leaf"
                   loading="lazy"
@@ -425,7 +440,7 @@
                   width="800"
                   height="600"
                   decoding="async"
-                  src="img/iced-latte.webp"
+                  src="/roast-co/img/iced-latte.webp"
                   class="aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105"
                   alt="An iced caramel latte in a tall glass"
                   loading="lazy"
@@ -467,7 +482,7 @@
               width="700"
               height="900"
               decoding="async"
-              src="img/about-barista.webp"
+              src="/roast-co/img/about-barista.webp"
               class="col-span-7 h-full w-full rounded-2xl object-cover"
               alt="A barista making pour-over coffee"
               loading="lazy"
@@ -477,7 +492,7 @@
                 width="600"
                 height="600"
                 decoding="async"
-                src="img/about-beans.webp"
+                src="/roast-co/img/about-beans.webp"
                 class="w-full rounded-2xl"
                 alt="Portafilters with coffee beans and ground coffee"
                 loading="lazy"
@@ -602,7 +617,7 @@
               width="700"
               height="900"
               decoding="async"
-              src="img/menu.webp"
+              src="/roast-co/img/menu.webp"
               class="hidden rounded-[2rem] shadow-lg lg:col-span-5 lg:block"
               alt="Different coffees on a round wooden table, seen from above"
               loading="lazy"
@@ -1031,7 +1046,7 @@
               width="900"
               height="600"
               decoding="async"
-              src="img/contact-terrace.webp"
+              src="/roast-co/img/contact-terrace.webp"
               class="hidden rounded-2xl lg:block"
               alt="A sunny café terrace in a cosy street"
               loading="lazy"
@@ -1276,20 +1291,5 @@
       </div>
     </footer>
 
-    <!-- GSAP + ScrollTrigger (animatie op scroll) en Lenis (zachte scroll), vaste versies -->
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"
-    ></script>
-    <!-- Alle eigen code (TypeScript, gebouwd naar dist/) -->
-    <script type="module" src="../dist/paginas/roastco.js?v=31"></script>
   </body>
 </html>
