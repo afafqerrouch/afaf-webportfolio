@@ -66,32 +66,46 @@
             height="256"
             alt="Afaf Qerrouech · Portfolio"
         /></a>
-        <nav class="topbar_nav" aria-label="{{t:hoofdnavigatie}}">
-          <a href="projecten.html">{{t:projecten}}</a><a href="#profiel">{{t:over-mij}}</a
-          ><a href="#contact">Contact</a>
-        </nav>
-        <!-- languages -->
-        <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
-          <a
-            href="{{pad}}index.html"
-            lang="nl"
-            hreflang="nl"
-            aria-label="NL Nederlands"{{huidig:nl}}
-            >NL</a
-          ><a
-            href="{{pad}}en/index.html"
-            lang="en"
-            hreflang="en"
-            aria-label="EN English"{{huidig:en}}
-            >EN</a
-          ><a
-            href="{{pad}}fr/index.html"
-            lang="fr"
-            hreflang="fr"
-            aria-label="FR Français"{{huidig:fr}}
-            >FR</a
-          >
-        </nav>
+        <button
+          class="menu-knop"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="hoofdmenu"
+          data-menu-knop
+          hidden
+        >
+          <span class="menu-knop_lijn"></span><span class="menu-knop_lijn"></span
+          ><span class="menu-knop_lijn"></span>
+        </button>
+        <div class="menu-paneel" id="hoofdmenu">
+          <nav class="topbar_nav" aria-label="{{t:hoofdnavigatie}}">
+            <a href="projecten.html">{{t:projecten}}</a><a href="#profiel">{{t:over-mij}}</a
+            ><a href="#contact">Contact</a>
+          </nav>
+          <!-- talen -->
+          <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
+            <a
+              href="{{pad}}index.html"
+              lang="nl"
+              hreflang="nl"
+              aria-label="NL Nederlands"{{huidig:nl}}
+              >NL</a
+            ><a
+              href="{{pad}}en/index.html"
+              lang="en"
+              hreflang="en"
+              aria-label="EN English"{{huidig:en}}
+              >EN</a
+            ><a
+              href="{{pad}}fr/index.html"
+              lang="fr"
+              hreflang="fr"
+              aria-label="FR Français"{{huidig:fr}}
+              >FR</a
+            >
+          </nav>
+        </div>
       </div>
     </header>
 

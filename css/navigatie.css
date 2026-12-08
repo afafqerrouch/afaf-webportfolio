@@ -1,11 +1,20 @@
 /* Navigatiebalk bovenaan, op de homepagina en de projectenpagina.
-   Breekpunten: 660px (taalknoppen op een eigen rij), 430px (lange Franse titel kleiner). */
+   Breekpunten: 660px (hamburgermenu; zelfde waarde als MOBIEL_MENU_BREEDTE in
+   src/portfolio/navigatiemenu.ts), 430px (lange Franse titel kleiner). */
 
 .portfolio-nav {
   --nav-ruimte-tussen-talen: 0.15rem;
   --knop-min-breedte: 2rem;
-  --knop-min-hoogte: 2.75rem; /* 44px: groot genoeg om met een vinger te tikken */
+  --knop-min-hoogte: var(--tikdoel);
   --knop-afronding: 0.2rem;
+  --menu-knop-maat: var(--tikdoel);
+  --menu-lijn-breedte: 1.375rem;
+  --menu-lijn-dikte: 2px;
+  --menu-lijn-afstand: 5px;
+  --menu-link-hoogte: 3.25rem;
+  --menu-duur: 200ms;
+  --menu-schaduw: 0 0.75rem 1.5rem rgba(23, 36, 59, 0.12);
+  --laag-menu: 50;
 
   color: var(--marineblauw);
   background: var(--linnen);
@@ -40,22 +49,101 @@
   color: var(--marineblauw);
 }
 
+/* Op een groot scherm: geen knop, en het paneel doet alsof het er niet is
+   (menu en taalknoppen staan dan gewoon naast het logo). */
+.menu-knop {
+  display: none;
+}
+
+.menu-paneel {
+  display: contents;
+}
+
 @media (max-width: 660px) {
+  .portfolio-nav {
+    position: relative;
+    z-index: var(--laag-menu);
+  }
+
   .portfolio-nav :is(.topbar_inner, .site-head) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Zonder JavaScript (geen data-menu): alles blijft zichtbaar en loopt door op een nieuwe rij. */
+  .portfolio-nav:not([data-menu]) :is(.topbar_inner, .site-head) {
+    flex-wrap: wrap;
+  }
+
+  .menu-knop:not([hidden]) {
+    display: inline-grid;
+    place-content: center;
+    gap: var(--menu-lijn-afstand);
+    width: var(--menu-knop-maat);
+    height: var(--menu-knop-maat);
+    margin-inline-end: calc((var(--menu-knop-maat) - var(--menu-lijn-breedte)) / -2);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .menu-knop_lijn {
+    display: block;
+    width: var(--menu-lijn-breedte);
+    height: var(--menu-lijn-dikte);
+    border-radius: var(--menu-lijn-dikte);
+    background: currentColor;
+    transition: transform var(--menu-duur) ease, opacity var(--menu-duur) ease;
+  }
+
+  /* Open: de bovenste en onderste lijn draaien tot een kruisje, de middelste verdwijnt. */
+  .menu-knop[aria-expanded="true"] .menu-knop_lijn:nth-child(1) {
+    transform: translateY(calc(var(--menu-lijn-afstand) + var(--menu-lijn-dikte))) rotate(45deg);
+  }
+
+  .menu-knop[aria-expanded="true"] .menu-knop_lijn:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-knop[aria-expanded="true"] .menu-knop_lijn:nth-child(3) {
+    transform: translateY(calc((var(--menu-lijn-afstand) + var(--menu-lijn-dikte)) * -1)) rotate(-45deg);
+  }
+
+  .portfolio-nav[data-menu] .menu-paneel {
+    display: none;
+  }
+
+  .portfolio-nav[data-menu="open"] .menu-paneel {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0 0.5rem;
-    padding-block-end: 0.25rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.25rem var(--gutter) 1rem;
+    background: var(--linnen);
+    border-bottom: 1px solid var(--zandlijn);
+    box-shadow: var(--menu-schaduw);
   }
 
-  .portfolio-nav :is(.topbar_nav, .case-main-nav) {
-    justify-self: end;
-    gap: clamp(0.5rem, 2.6vw, 1rem);
+  .portfolio-nav .menu-paneel :is(.topbar_nav, .case-main-nav) {
+    display: grid;
+    gap: 0;
   }
 
-  .portfolio-nav .language-switch {
-    grid-column: 1 / -1;
-    justify-self: end;
+  .portfolio-nav .menu-paneel :is(.topbar_nav, .case-main-nav) a {
+    display: flex;
+    align-items: center;
+    min-height: var(--menu-link-hoogte);
+    border-bottom: 1px solid var(--zandlijn);
+    font-size: 1.125rem;
+  }
+
+  .portfolio-nav .menu-paneel .language-switch {
+    justify-self: start;
+    padding-top: 0.75rem;
   }
 }
 

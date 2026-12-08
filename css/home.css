@@ -128,7 +128,7 @@
   --raster-vak: 2.5rem;
   --kaart-schaduw-afstand: 0.5rem;
   --kaart-lijn-afstand: 0.54rem;
-  --knop-min-hoogte: 2.75rem;
+  --knop-min-hoogte: var(--tikdoel);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -237,7 +237,7 @@ a { color: inherit; }
 
 @media (max-width: 960px) {
   .hero_grid { min-height: 0; }
-  .section_head { grid-template-columns: 1fr; }
+  .section_head { grid-template-columns: minmax(0, 1fr); }
   .section_head > p { max-width: 35rem; }
 }
 @media (max-width: 760px) {
@@ -255,6 +255,7 @@ a { color: inherit; }
   .hero h1 { font-size: clamp(3.75rem, 15vw, 5.3rem); }
   .topbar_inner { min-height: 4.1rem; }
   .contact .display { font-size: clamp(2.75rem, 12vw, 3.35rem); }
+  .display { font-size: clamp(2.9rem, 14.5vw, 3.55rem); } /* "Geselecteerd" past ook op 320px */
 }
 @media (min-width: 761px) and (max-height: 700px) {
   .feature_image-balance { max-block-size: calc(100svh - 6rem); }

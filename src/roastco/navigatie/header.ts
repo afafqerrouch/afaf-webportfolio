@@ -1,6 +1,7 @@
 /** Meet de hoogte van de sticky header: het verhaal en de ankers beginnen daaronder. */
 
-const DESKTOP_BREEDTE = 1024;
+/** Vanaf deze breedte staat het gewone menu van Roast & Co (Tailwind "lg"). */
+export const DESKTOP_BREEDTE = 1024;
 
 /** Alleen meetHeader past dit aan. */
 let headerHoogte = 0;

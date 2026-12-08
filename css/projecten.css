@@ -634,3 +634,18 @@ input[type="range"] {
   margin: 0;
   min-width: 0;
 }
+
+/* Op een aanraakscherm is elke link minstens zo hoog als een vingertop. */
+@media (pointer: coarse) {
+  .case-nav a,
+  .site-head nav a,
+  .footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tikdoel);
+  }
+
+  input[type="range"] {
+    height: var(--tikdoel);
+  }
+}

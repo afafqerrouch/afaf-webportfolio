@@ -13,6 +13,9 @@
   --dream-achtergrond: #171410;
   --maandbalans-achtergrond: #0e1014;
 
+  /* Minimale maat van iets waar je op tikt (WCAG: 44px) */
+  --tikdoel: 2.75rem;
+
   /* Kleine tekst (onderschriften, labels) */
   --tekst-klein: 0.875rem;
 }
