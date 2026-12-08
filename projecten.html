@@ -1,0 +1,586 @@
+<!doctype html>
+<!-- Gegenereerd door "npm run build:html". Pas html/sjablonen/ of html/vertalingen/ aan, niet dit bestand. -->
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2c" />
+    <meta
+      name="description"
+      content="Portfolio van Afaf Qerrouech. Webontwikkeling en interactieve projecten, van scrollanimatie tot webapplicaties."
+    />
+    <title>Afaf Qerrouech / Webportfolio</title>
+    <link
+      rel="icon"
+      href="assets/aq-logo-icon.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link rel="stylesheet" href="gedeeld.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="motion-cases.css?v=2" />
+    <link rel="stylesheet" href="portfolio-nav.css?v=3" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
+    ></script>
+    <script type="module" src="dist/paginas/projecten.js?v=3"></script>
+    <!-- alternates -->
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://afaftech.be/projecten"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://afaftech.be/en/projecten"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://afaftech.be/fr/projecten"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://afaftech.be/projecten"
+    />
+  </head>
+  <body class="motion-case-page">
+    <a class="skip" href="#werk">Ga naar het werk</a>
+    <header class="portfolio-nav" id="boven">
+      <div class="wrap site-head">
+        <a class="wordmark case-brand" href="index.html"
+          ><img
+            src="assets/aq-logo-192.webp"
+            srcset="assets/aq-logo-96.webp 96w, assets/aq-logo-192.webp 192w"
+            sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px"
+            width="256"
+            height="256"
+            alt="Afaf Qerrouech · Portfolio"
+        /></a>
+        <nav class="case-main-nav" aria-label="Hoofdnavigatie">
+          <a href="#overzicht">Projecten</a
+          ><a href="index.html#profiel">Profiel</a
+          ><a href="index.html#contact">Contact</a>
+        </nav>
+        <!-- languages -->
+        <nav class="language-switch" aria-label="Kies een taal" dir="ltr">
+          <a
+            href="projecten.html"
+            lang="nl"
+            hreflang="nl"
+            aria-label="NL Nederlands" aria-current="true"
+            >NL</a
+          ><a
+            href="en/projecten.html"
+            lang="en"
+            hreflang="en"
+            aria-label="EN English"
+            >EN</a
+          ><a
+            href="fr/projecten.html"
+            lang="fr"
+            hreflang="fr"
+            aria-label="FR Français"
+            >FR</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section
+        class="hero wrap case-hero turn-stage"
+        data-motion-section
+        aria-labelledby="intro-title"
+      >
+        <div class="hero-copy" data-turn="title">
+          <p class="label">
+            <span class="status"></span> Portfolio / Afaf Qerrouech
+          </p>
+          <h1 id="intro-title">Van idee<br />naar werk<span>.</span></h1>
+          <p class="hero-lead">
+            Wat ik per project wilde bereiken, hoe ik het heb aangepakt en wat je zelf kunt bekijken.
+          </p>
+          <a class="pill" href="#overzicht">Naar het overzicht</a>
+        </div>
+        <figure class="hero-figure" data-turn="right">
+          <img
+            src="assets/melt-laptop.webp"
+            width="850"
+            height="1512"
+            alt="MELT. op een laptop in een donkere setting met paars licht"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>Uitgelicht project</span><strong>MELT.</strong>
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="work"
+        data-motion-section
+        id="werk"
+        aria-labelledby="werk-title"
+      >
+        <div class="wrap work-head turn-stage" id="overzicht">
+          <p class="label">Portfolio / Projecten</p>
+          <h2 id="werk-title" data-turn="type-left">
+            Geselecteerd werk<span>.</span>
+          </h2>
+          <nav class="case-nav" aria-label="Kies een project">
+            <a href="#melt">MELT.</a><a href="#tamarind">Tamarind</a
+            ><a href="#le-grand-chic">Le Grand Chic</a
+            ><a href="#maandbalans">Maandbalans</a
+            ><a href="#dream-garden">Dream Garden</a
+            ><a href="#roastco">Roast &amp; Co.</a>
+          </nav>
+        </div>
+        <article class="feature" id="melt">
+          <div class="wrap feature-head turn-stage">
+            <div>
+              <p class="label">Interactief webconcept</p>
+              <h3 data-turn="left">MELT<span>.</span></h3>
+            </div>
+            <div>
+              <h4>Van cacaoboon tot chocolade</h4>
+              <p>
+                Een digitaal merkconcept waarin scrollen de productpresentatie aanstuurt. De bezoeker bepaalt zelf het tempo.
+              </p>
+            </div>
+          </div>
+          <div
+            class="sequence cocoa"
+            data-sequence
+            data-path="melt"
+            data-count="84"
+            aria-label="Scrollanimatie van de chocoladesite"
+          >
+            <div class="pin cocoa-pin">
+              <div class="wrap cocoa-wrap">
+                <div class="demo-label">
+                  <strong>MELT.</strong><span>Interactieve scène</span>
+                </div>
+                <div class="visual">
+                  <img
+                    class="poster"
+                    src="assets/melt/00.webp"
+                    alt="Cacaoboon op een warme, lichte achtergrond"
+                    width="880"
+                    height="495"
+                    loading="lazy"
+                  /><canvas aria-hidden="true" hidden></canvas>
+                </div>
+                <div class="demo-controls">
+                  <label for="cacao-slider">Scroll of versleep</label
+                  ><input
+                    id="cacao-slider"
+                    type="range"
+                    min="0"
+                    max="83"
+                    value="0"
+                    aria-label="Kies een beeld van de chocoladescène"
+                    hidden
+                  /><span class="counter" aria-hidden="true">01 / 84</span>
+                </div>
+                <div
+                  class="storyboard"
+                  role="group"
+                  aria-label="Kies een scène in het storyboard"
+                  hidden
+                >
+                  <button
+                    type="button"
+                    class="shot" data-id="0"
+                    data-frame="0"
+                    aria-label="Cacaoboon"
+                    aria-pressed="true"
+                  >
+                    <img
+                      src="assets/melt/00.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>Cacaoboon</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="1"
+                    data-frame="8"
+                    aria-label="Openbreken"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="assets/melt/08.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>Openbreken</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="2"
+                    data-frame="18"
+                    aria-label="Chocolade"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="assets/melt/18.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>Chocolade</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="3"
+                    data-frame="33"
+                    aria-label="Spiraal"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="assets/melt/33.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>Spiraal</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="4"
+                    data-frame="56"
+                    aria-label="Praline"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="assets/melt/56.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>Praline</span></button
+                  ><button
+                    type="button"
+                    class="shot" data-id="5"
+                    data-frame="83"
+                    aria-label="Eindbeeld"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="assets/melt/83.webp"
+                      width="880"
+                      height="495"
+                      alt=""
+                      loading="lazy"
+                    /><span>Eindbeeld</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap feature-foot">
+            <div class="case-facts">
+              <div>
+                <h4>Doel</h4>
+                <p>
+                  Het productverhaal is de navigatie door de scène: van een bijna stilstaande cacaoboon naar vloeiende chocolade.
+                </p>
+              </div>
+              <div>
+                <h4>Uitwerking</h4>
+                <p>
+                  JavaScript koppelt de scrollpositie aan WebP-frames op een canvas. De demo heeft ook een schuifregelaar die met het toetsenbord werkt.
+                </p>
+              </div>
+              <div>
+                <h4>Keuze</h4>
+                <p>
+                  De website bepaalt het tempo niet zelf. Wie minder beweging heeft ingesteld, krijgt eerst een stilstaand beeld.
+                </p>
+              </div>
+              <div class="tags">
+                <span>JavaScript</span><span>Canvas</span><span>WebP</span
+                ><span>Responsive</span>
+              </div>
+            </div>
+            <details class="reel">
+              <summary>Bekijk de laptopreel</summary>
+              <video
+                controls
+                playsinline
+                preload="none"
+                aria-label="Laptopreel van MELT."
+                data-src="assets/melt-reel.mp4"
+              ></video>
+            </details>
+          </div>
+        </article>
+        <div class="wrap journal" id="meer">
+          <article class="entry turn-stage" id="tamarind">
+            <div class="entry-media tamarind-media" data-turn="left">
+              <img
+                src="assets/tamarind-wok.webp"
+                width="900"
+                height="1350"
+                alt="Noedels en garnalen vliegen omhoog uit een wok boven het vuur"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="entry-copy">
+              <p class="label">Webpresentatie / Reel</p>
+              <h3>Tamarind</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>Doel</h4>
+                  <p>
+                    De bestaande website tonen in een korte verticale video, zonder het ontwerp na te bouwen of te vervangen.
+                  </p>
+                </div>
+                <div>
+                  <h4>Uitwerking</h4>
+                  <p>
+                    Ik werkte met een opname van de originele website. De presentatie kreeg een verticale uitsnede en een hoger tempo dan de eerste versie.
+                  </p>
+                </div>
+              </div>
+              <details class="reel">
+                <summary>Bekijk de Tamarind-reel</summary>
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  aria-label="Verticale reel van Tamarind"
+                  data-src="assets/tamarind-reel.mp4"
+                ></video>
+              </details>
+            </div>
+          </article>
+          <article class="entry lgc-entry turn-stage" id="le-grand-chic">
+            <figure class="case-shot" data-turn="right">
+              <img
+                src="assets/le-grand-chic-journey.webp"
+                width="1600"
+                height="761"
+                alt="Tenues de soirée en de gekleurde patronenboeken van Le Grand Chic"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Module 05 · Tenues de soirée</figcaption>
+            </figure>
+            <div class="entry-copy">
+              <p class="label">Frontend / Motionprototype</p>
+              <h3>Le Grand Chic</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>Doel</h4>
+                  <p>
+                    Een Franse website ontwerpen die de zes modules van een opleiding in patroontekenen overzichtelijk presenteert. De aparte pagina ‘Nos outils’ geeft het gereedschap en de boeken van de methode een eigen plek.
+                  </p>
+                </div>
+                <div>
+                  <h4>Ontwerp</h4>
+                  <p>
+                    De modules krijgen elk een eigen accentkleur. Linnen texturen en goudkleurige details verwijzen naar de materialen van een modeatelier.
+                  </p>
+                </div>
+                <div>
+                  <h4>Interactie</h4>
+                  <p>
+                    De startpagina is opgezet rond een 3D-canvas voor de patronenboeken en een sectienavigatie die het scrollen volgt. Deze case toont de visuele uitwerking van het prototype, niet de draaiende website.
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>HTML</span><span>CSS</span><span>Three.js</span
+                ><span>GSAP</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="entry turn-stage"
+            id="maandbalans"
+            aria-labelledby="maandbalans-titel"
+          >
+            <figure class="entry-media balance-app" data-turn="hinge">
+              <a href="assets/maandbalans-dashboard.png"
+                ><img
+                  src="assets/maandbalans-dashboard.png"
+                  width="1440"
+                  height="1155"
+                  alt="Maandbalans-dashboard met maandtotalen, categoriebudgetten en de laatste transacties"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption>Dashboard met fictieve gegevens</figcaption>
+            </figure>
+            <div class="entry-copy">
+              <p class="label">Webapp / Teamproject bij Syntra West</p>
+              <h3 id="maandbalans-titel">Maandbalans</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>Doel</h4>
+                  <p>
+                    Samen met Jens bouwde ik een persoonlijke budgetplanner die laat zien hoeveel je per maand uitgeeft en hoeveel ruimte er nog in elk categoriebudget zit.
+                  </p>
+                </div>
+                <div>
+                  <h4>Wat de app doet</h4>
+                  <p>
+                    Je registreert inkomsten en uitgaven, zoekt en filtert transacties en volgt je zicht- en spaarrekeningen. Het dashboard brengt je saldo, uitgaven per categorie en meest recente transacties samen.
+                  </p>
+                </div>
+                <div>
+                  <h4>Budgetbewaking</h4>
+                  <p>
+                    Vanaf 80% geeft de app aan dat het budget bijna op is. Als een nieuwe uitgave het budget overschrijdt, toont de app hoeveel je erboven gaat en vraagt ze eerst om bevestiging.
+                  </p>
+                </div>
+                <div>
+                  <h4>Technische opbouw</h4>
+                  <p>
+                    Onze TypeScript-frontend gebruikt Supabase Auth voor accounts. Het relationele PostgreSQL-datamodel koppelt transacties, budgetten en rekeningen aan de gebruiker.
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>TypeScript</span><span>Tailwind CSS</span><span>Vite</span
+                ><span>Supabase</span><span>PostgreSQL</span>
+              </div>
+              <p>
+                <a href="https://afafqerrouch.github.io/maandbalans-v2/"
+                  >Bekijk de Maandbalans-projectsite</a
+                >
+              </p>
+              <figure class="case-shot">
+                <a href="assets/maandbalans-budgetmelding.png"
+                  ><img
+                    src="assets/maandbalans-budgetmelding.png"
+                    width="1440"
+                    height="900"
+                    alt="Bevestigingsvenster dat toont hoeveel een nieuwe uitgave boven het boodschappenbudget komt"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Bevestiging bij een budgetoverschrijding, met fictieve gegevens
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+          <article
+            class="entry turn-stage"
+            id="dream-garden"
+            aria-labelledby="dream-title"
+          >
+            <div class="entry-media dream-art" data-turn="dream">
+              <img
+                src="assets/dream-garden-lookbook.webp"
+                srcset="assets/dream-garden-lookbook-klein.webp 724w, assets/dream-garden-lookbook.webp 1448w"
+                sizes="(max-width: 760px) 90vw, 48vw"
+                width="1448"
+                height="1086"
+                alt="Twee modellen in gebloemde kleding bij een fluwelen stoel in het Dream Garden-lookbook"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="entry-copy">
+              <p class="label">Motionstudie / Interactief lookbook</p>
+              <h3 id="dream-title">HIJOY — Dream Garden</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>Doel</h4>
+                  <p>
+                    Onderzoeken hoe je met scrollbeweging door een modecollectie kunt navigeren.
+                  </p>
+                </div>
+                <div>
+                  <h4>Uitwerking</h4>
+                  <p>
+                    Het lookbook blijft tijdens het scrollen op zijn plaats. Beeldlagen verschuiven en zoomen, terwijl de titel en kledingdetails mee wisselen tussen de drie looks.
+                  </p>
+                </div>
+                <div>
+                  <h4>Overgang</h4>
+                  <p>
+                    Een bloem met een oog in het midden vormt de overgang van de intro naar het lookbook.
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>JavaScript</span><span>GSAP</span
+                ><span>ScrollTrigger</span><span>Tailwind CSS</span>
+              </div>
+              <figure class="case-shot">
+                <img
+                  src="assets/dream-garden-oogbloem.webp"
+                  width="724"
+                  height="543"
+                  alt="Koraalkleurige bloem met een oog in het midden, tussen botanische details"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>De overgang naar het lookbook</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article
+            class="entry turn-stage"
+            id="roastco"
+            aria-labelledby="roast-title"
+          >
+            <figure class="case-shot" data-turn="left">
+              <img
+                src="assets/roast-co-cover.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt="Een geroosterde koffieboon tegen een warme, lichte achtergrond"
+              />
+              <figcaption>Openingsbeeld van de scrollintro</figcaption>
+            </figure>
+            <div class="entry-copy">
+              <p class="label">Frontend / Schoolproject</p>
+              <h3 id="roast-title">Roast &amp; Co.</h3>
+              <div class="case-facts">
+                <div>
+                  <h4>Doel</h4>
+                  <p>
+                    Een interactieve website voor een fictieve koffiebar in Gent. De intro volgt het koffieverhaal van boon tot kopje. Daarna kun je het menu per categorie verkennen.
+                  </p>
+                </div>
+                <div>
+                  <h4>Uitwerking</h4>
+                  <p>
+                    GSAP ScrollTrigger koppelt de scrollpositie aan WebP-beelden op een canvas en laat de bijbehorende tekst per scène verschijnen. Lenis verzorgt de vloeiende scroll. Bij een voorkeur voor minder beweging krijg je stilstaande beelden.
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span>JavaScript</span><span>GSAP</span
+                ><span>ScrollTrigger</span><span>Lenis</span
+                ><span>Tailwind CSS</span>
+              </div>
+              <p>
+                <a class="pill" href="roast-co/index.html"
+                  >Open de interactieve demo (Engels)</a
+                >
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <strong>Afaf Qerrouech</strong
+      ><a href="index.html">Terug naar portfolio</a>
+    </footer>
+  </body>
+</html>

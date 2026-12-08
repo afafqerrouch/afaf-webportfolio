@@ -1,9 +1,2 @@
 node_modules/
 .bouw-uit/
-dist/
-
-# Gegenereerd door "npm run build:html" uit html/sjablonen en html/vertalingen
-/index.html
-/projecten.html
-/en/
-/fr/

@@ -10,8 +10,8 @@ export interface SceneInstellingen {
 }
 
 const CIJFERS_IN_NUMMER = 2;
-/** De beelden staan in public/assets/; Vite zet ze ongewijzigd op /assets/. */
-const ASSETMAP = '/assets/';
+/** Dit bestand staat na het bouwen in dist/portfolio/scene/; de beelden in assets/. */
+const ASSETMAP = new URL('../../../assets/', import.meta.url);
 
 /** 3 → "03" */
 export function formatteerNummer(nummer: number): string {
@@ -24,7 +24,7 @@ export function maakTellerTekst(nummer: number, aantal: number): string {
 }
 
 export function maakBeeldUrl(map: string, nummer: number): string {
-  return `${ASSETMAP}${map}/${formatteerNummer(nummer)}.webp`;
+  return new URL(`${map}/${formatteerNummer(nummer)}.webp`, ASSETMAP).href;
 }
 
 /** In een lus is het laatste beeld gelijk aan het eerste: we laden dat beeld niet dubbel. */
