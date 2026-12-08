@@ -25,6 +25,7 @@ Pas je iets aan in `html/` terwijl `npm run dev` loopt? Voer dan `npm run build:
 ```
 html/
   sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen)
+  delen/           stukken die op meer pagina's staan, bv. kop.html (logo, menu, talen)
   vertalingen/     nl.json, en.json, fr.json: de teksten per taal (zelfde sleutels)
 bouw/              generator: maakt uit html/ de pagina's index.html, en/…, fr/… (niet committen)
 src/               alle TypeScript
@@ -43,7 +44,8 @@ vite.config.ts     welke pagina's Vite bouwt
 
 Plaatshouders in een sjabloon: `{{t:sleutel}}` (tekst), `{{pad}}` (pad naar de hoofdmap),
 `{{site}}` (https://afaftech.be, ingesteld in `bouw/site.ts`), `{{taal:htmlLang}}`,
-`{{huidig:nl}}` (markeert de actieve taalknop).
+`{{huidig:nl}}` (markeert de actieve taalknop), `{{deel:kop}}` (voegt html/delen/kop.html in) en
+`{{pagina:linkOverMij}}` enz. (wat per pagina verschilt, ingesteld in `bouw/paginas.ts`).
 
 Beelden in `public/` gebruik je met een pad vanaf de hoofdmap, bv. `/assets/melt/00.webp`.
 

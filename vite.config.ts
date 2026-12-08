@@ -5,7 +5,8 @@
  */
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { PAGINAS, TALEN } from './bouw/talen.js';
+import { PAGINAS } from './bouw/paginas.js';
+import { TALEN } from './bouw/talen.js';
 
 const DEMO_PAGINAS = { roastco: 'roast-co/index.html' };
 
@@ -13,7 +14,7 @@ const DEMO_PAGINAS = { roastco: 'roast-co/index.html' };
 function verzamelIngangen(): Record<string, string> {
   const ingangen: Record<string, string> = {};
   for (const taal of TALEN) {
-    for (const pagina of PAGINAS) ingangen[`${taal.code}-${pagina}`] = resolve(`${taal.map}${pagina}.html`);
+    for (const pagina of PAGINAS) ingangen[`${taal.code}-${pagina.naam}`] = resolve(`${taal.map}${pagina.naam}.html`);
   }
   for (const [naam, pad] of Object.entries(DEMO_PAGINAS)) ingangen[naam] = resolve(pad);
   return ingangen;

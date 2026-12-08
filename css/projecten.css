@@ -61,8 +61,6 @@
   --gutter: clamp(20px, 5vw, 88px);
   --breedte-pagina: 1450px;
   --breedte-scene: 1140px;
-  --header-hoogte: 77px;
-  --header-hoogte-smal: 61px;
   --shot-binnenrand: 0.24rem;
   --shot-rand: 1px;
   --shot-rand-dik: 2px;
@@ -145,38 +143,15 @@ video {
   text-transform: uppercase;
   font-weight: var(--gewicht-vet);
 }
-.site-head {
-  min-height: var(--header-hoogte);
-  border-bottom: 1px solid var(--leisteen);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.92rem;
-}
-.site-head nav {
-  display: flex;
-  gap: clamp(1rem, 3vw, 2.1rem);
-}
-.site-head a {
-  text-decoration: none;
-}
-.site-head a:hover,
 .footer a:hover {
   text-decoration: underline;
-}
-.wordmark {
-  display: flex;
-  align-items: center;
-  gap: 0.62rem;
-  font-weight: var(--gewicht-vet);
 }
 .hero {
   position: relative;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  min-height: min(820px, calc(100svh - var(--header-hoogte)));
+  min-height: min(820px, calc(100svh - var(--kop-hoogte)));
   padding-block: clamp(2rem, 4vw, 4rem);
   gap: clamp(0.5rem, 2vw, 2rem);
 }
@@ -411,13 +386,6 @@ input[type="range"] {
   }
 }
 @media (max-width: 620px) {
-  .site-head {
-    min-height: var(--header-hoogte-smal);
-  }
-  .site-head nav {
-    gap: 0.85rem;
-    font-size: 0.85rem;
-  }
   .hero {
     grid-template-columns: 1fr;
     gap: 1.4rem;
@@ -625,7 +593,6 @@ input[type="range"] {
 .entry .case-facts p {
   color: var(--tekst-zacht);
 }
-.site-head a:focus-visible,
 .pill:focus-visible {
   outline-color: var(--focus-licht);
 }
@@ -638,7 +605,6 @@ input[type="range"] {
 /* Op een aanraakscherm is elke link minstens zo hoog als een vingertop. */
 @media (pointer: coarse) {
   .case-nav a,
-  .site-head nav a,
   .footer a {
     display: inline-flex;
     align-items: center;

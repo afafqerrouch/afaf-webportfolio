@@ -5,7 +5,9 @@
  *   {{site}}                 adres van de live site (bv. in hreflang-links)
  *   {{taal:eigenschap}}      een eigenschap van de taal (bv. htmlLang)
  *   {{huidig:code}}          aria-current="true" op de knop van de huidige taal
+ *   {{pagina:eigenschap}}    iets dat per pagina verschilt (zie bouw/paginas.ts)
  */
+import type { Pagina } from './paginas.js';
 import { SITE_ADRES } from './site.js';
 import type { Taal } from './talen.js';
 import type { Woordenboek } from './woordenboek.js';
@@ -13,15 +15,22 @@ import type { Woordenboek } from './woordenboek.js';
 const PLAATSHOUDER = /\{\{(\w+)(?::([\w-]+))?\}\}/g;
 const TAALEIGENSCHAPPEN = ['htmlLang', 'roastcoParameter'] as const;
 
-export function vulSjabloonIn(sjabloon: string, taal: Taal, woordenboek: Woordenboek): string {
-  return sjabloon.replace(PLAATSHOUDER, (_geheel, soort: string, naam = '') =>
-    vulPlaatshouderIn(soort, naam, taal, woordenboek));
+interface Context {
+  taal: Taal;
+  pagina: Pagina;
+  woordenboek: Woordenboek;
 }
 
-function vulPlaatshouderIn(soort: string, naam: string, taal: Taal, woordenboek: Woordenboek): string {
+export function vulSjabloonIn(sjabloon: string, context: Context): string {
+  return sjabloon.replace(PLAATSHOUDER, (_geheel, soort: string, naam = '') => vulPlaatshouderIn(soort, naam, context));
+}
+
+function vulPlaatshouderIn(soort: string, naam: string, { taal, pagina, woordenboek }: Context): string {
   switch (soort) {
     case 't':
       return zoekVertaling(naam, woordenboek, taal);
+    case 'pagina':
+      return zoekPaginaEigenschap(naam, pagina);
     case 'pad':
       return taal.pad;
     case 'site':
@@ -45,4 +54,9 @@ function zoekTaaleigenschap(naam: string, taal: Taal): string {
   const eigenschap = TAALEIGENSCHAPPEN.find((kandidaat) => kandidaat === naam);
   if (!eigenschap) throw new Error(`Onbekende taaleigenschap {{taal:${naam}}}.`);
   return taal[eigenschap];
+}
+
+function zoekPaginaEigenschap(naam: string, pagina: Pagina): string {
+  if (!(naam in pagina)) throw new Error(`Onbekende pagina-eigenschap {{pagina:${naam}}}.`);
+  return pagina[naam as keyof Pagina];
 }

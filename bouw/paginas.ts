@@ -1,0 +1,32 @@
+/** De pagina's van de portfolio, en wat er per pagina verschilt in de gedeelde kop (html/delen/kop.html). */
+
+export interface Pagina {
+  /** Naam van het sjabloon in html/sjablonen/ en van het HTML-bestand. */
+  naam: string;
+  /** CSS-klasse die de kop even breed maakt als de inhoud van die pagina. */
+  container: string;
+  /** Waar het logo naartoe gaat. */
+  logoLink: string;
+  linkProjecten: string;
+  linkOverMij: string;
+  linkContact: string;
+}
+
+export const PAGINAS: readonly Pagina[] = [
+  {
+    naam: 'index',
+    container: 'shell',
+    logoLink: '#boven',
+    linkProjecten: 'projecten.html',
+    linkOverMij: '#profiel',
+    linkContact: '#contact',
+  },
+  {
+    naam: 'projecten',
+    container: 'wrap',
+    logoLink: 'index.html',
+    linkProjecten: '#overzicht',
+    linkOverMij: 'index.html#profiel',
+    linkContact: 'index.html#contact',
+  },
+];

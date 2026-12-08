@@ -54,60 +54,7 @@
   </head>
   <body id="boven">
     <a class="skip-link" href="#inhoud">{{t:ga-naar-de-inhoud}}</a>
-    <header class="topbar portfolio-nav">
-      <div class="shell topbar_inner">
-        <a class="brand" href="#boven"
-          ><img
-            class="brand_logo"
-            src="/assets/aq-logo-192.webp"
-            srcset="/assets/aq-logo-96.webp 96w, /assets/aq-logo-192.webp 192w"
-            sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px"
-            width="256"
-            height="256"
-            alt="Afaf Qerrouech · Portfolio"
-        /></a>
-        <button
-          class="menu-knop"
-          type="button"
-          aria-label="Menu"
-          aria-expanded="false"
-          aria-controls="hoofdmenu"
-          data-menu-knop
-          hidden
-        >
-          <span class="menu-knop_lijn"></span><span class="menu-knop_lijn"></span
-          ><span class="menu-knop_lijn"></span>
-        </button>
-        <div class="menu-paneel" id="hoofdmenu">
-          <nav class="topbar_nav" aria-label="{{t:hoofdnavigatie}}">
-            <a href="projecten.html">{{t:projecten}}</a><a href="#profiel">{{t:over-mij}}</a
-            ><a href="#contact">Contact</a>
-          </nav>
-          <!-- talen -->
-          <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
-            <a
-              href="{{pad}}index.html"
-              lang="nl"
-              hreflang="nl"
-              aria-label="NL Nederlands"{{huidig:nl}}
-              >NL</a
-            ><a
-              href="{{pad}}en/index.html"
-              lang="en"
-              hreflang="en"
-              aria-label="EN English"{{huidig:en}}
-              >EN</a
-            ><a
-              href="{{pad}}fr/index.html"
-              lang="fr"
-              hreflang="fr"
-              aria-label="FR Français"{{huidig:fr}}
-              >FR</a
-            >
-          </nav>
-        </div>
-      </div>
-    </header>
+    {{deel:kop}}
 
     <main id="inhoud" tabindex="-1">
       <section

@@ -1,6 +1,7 @@
 /* Navigatiebalk bovenaan, op de homepagina en de projectenpagina.
    Breekpunten: 660px (hamburgermenu; zelfde waarde als MOBIEL_MENU_BREEDTE in
-   src/portfolio/navigatiemenu.ts), 430px (lange Franse titel kleiner). */
+   src/portfolio/navigatiemenu.ts), 430px (lange Franse titel kleiner),
+   390px (lagere kop). */
 
 .portfolio-nav {
   --nav-ruimte-tussen-talen: 0.15rem;
@@ -19,6 +20,46 @@
   color: var(--marineblauw);
   background: var(--linnen);
   border-bottom: 1px solid var(--zandlijn);
+}
+
+/* Logo links, menu en talen rechts. Zelfde opbouw op alle pagina's. */
+.topbar_inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--kop-hoogte);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.brand_logo {
+  width: clamp(3.9rem, 7vw, 5.2rem);
+  height: auto;
+}
+
+.topbar_nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 3.2vw, 3.2rem);
+}
+
+.topbar_nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--knop-min-hoogte);
+  font: var(--gewicht-menu) var(--tekst-klein) / 1.58 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar_nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .portfolio-nav a:focus-visible {
@@ -65,14 +106,8 @@
     z-index: var(--laag-menu);
   }
 
-  .portfolio-nav :is(.topbar_inner, .site-head) {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
   /* Zonder JavaScript (geen data-menu): alles blijft zichtbaar en loopt door op een nieuwe rij. */
-  .portfolio-nav:not([data-menu]) :is(.topbar_inner, .site-head) {
+  .portfolio-nav:not([data-menu]) .topbar_inner {
     flex-wrap: wrap;
   }
 
@@ -128,12 +163,12 @@
     box-shadow: var(--menu-schaduw);
   }
 
-  .portfolio-nav .menu-paneel :is(.topbar_nav, .case-main-nav) {
+  .portfolio-nav .menu-paneel .topbar_nav {
     display: grid;
     gap: 0;
   }
 
-  .portfolio-nav .menu-paneel :is(.topbar_nav, .case-main-nav) a {
+  .portfolio-nav .menu-paneel .topbar_nav a {
     display: flex;
     align-items: center;
     min-height: var(--menu-link-hoogte);
@@ -144,6 +179,12 @@
   .portfolio-nav .menu-paneel .language-switch {
     justify-self: start;
     padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar_inner {
+    min-height: var(--kop-hoogte-smal);
   }
 }
 

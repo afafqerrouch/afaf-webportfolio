@@ -19,5 +19,3 @@ export const TALEN: readonly Taal[] = [
   { code: 'fr', htmlLang: 'fr', map: 'fr/', pad: '../', roastcoParameter: '?lang=fr' },
 ];
 
-/** Elk sjabloon in html/sjablonen/ wordt één pagina per taal. */
-export const PAGINAS = ['index', 'projecten'] as const;
