@@ -3,8 +3,10 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "types": ["node"],
-    "rootDir": "bouw",
+    "types": [
+      "node"
+    ],
+    "rootDir": ".",
     "outDir": ".bouw-uit",
     "strict": true,
     "noUnusedLocals": true,
@@ -12,5 +14,8 @@
     "noImplicitReturns": true,
     "skipLibCheck": true
   },
-  "include": ["bouw"]
+  "include": [
+    "bouw",
+    "vite.config.ts"
+  ]
 }

@@ -37,13 +37,11 @@
     />
     <link
       rel="icon"
-      href="{{pad}}assets/aq-logo-icon.png"
+      href="/assets/aq-logo-icon.png"
       type="image/png"
       sizes="96x96"
     />
-    <link rel="stylesheet" href="{{pad}}gedeeld.css" />
-    <link rel="stylesheet" href="{{pad}}motion-portfolio.css?v=4" />
-    <link rel="stylesheet" href="{{pad}}portfolio-nav.css?v=3" />
+    <link rel="stylesheet" href="{{pad}}css/paginas/home.css" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
@@ -52,7 +50,7 @@
       defer
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
     ></script>
-    <script type="module" src="{{pad}}dist/paginas/home.js?v=3"></script>
+    <script type="module" src="{{pad}}src/paginas/home.ts"></script>
   </head>
   <body id="boven">
     <a class="skip-link" href="#inhoud">{{t:ga-naar-de-inhoud}}</a>
@@ -61,39 +59,53 @@
         <a class="brand" href="#boven"
           ><img
             class="brand_logo"
-            src="{{pad}}assets/aq-logo-192.webp"
-            srcset="{{pad}}assets/aq-logo-96.webp 96w, {{pad}}assets/aq-logo-192.webp 192w"
+            src="/assets/aq-logo-192.webp"
+            srcset="/assets/aq-logo-96.webp 96w, /assets/aq-logo-192.webp 192w"
             sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px"
             width="256"
             height="256"
             alt="Afaf Qerrouech · Portfolio"
         /></a>
-        <nav class="topbar_nav" aria-label="{{t:hoofdnavigatie}}">
-          <a href="projecten.html">{{t:projecten}}</a><a href="#profiel">{{t:over-mij}}</a
-          ><a href="#contact">Contact</a>
-        </nav>
-        <!-- languages -->
-        <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
-          <a
-            href="{{pad}}index.html"
-            lang="nl"
-            hreflang="nl"
-            aria-label="NL Nederlands"{{huidig:nl}}
-            >NL</a
-          ><a
-            href="{{pad}}en/index.html"
-            lang="en"
-            hreflang="en"
-            aria-label="EN English"{{huidig:en}}
-            >EN</a
-          ><a
-            href="{{pad}}fr/index.html"
-            lang="fr"
-            hreflang="fr"
-            aria-label="FR Français"{{huidig:fr}}
-            >FR</a
-          >
-        </nav>
+        <button
+          class="menu-knop"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="hoofdmenu"
+          data-menu-knop
+          hidden
+        >
+          <span class="menu-knop_lijn"></span><span class="menu-knop_lijn"></span
+          ><span class="menu-knop_lijn"></span>
+        </button>
+        <div class="menu-paneel" id="hoofdmenu">
+          <nav class="topbar_nav" aria-label="{{t:hoofdnavigatie}}">
+            <a href="projecten.html">{{t:projecten}}</a><a href="#profiel">{{t:over-mij}}</a
+            ><a href="#contact">Contact</a>
+          </nav>
+          <!-- talen -->
+          <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
+            <a
+              href="{{pad}}index.html"
+              lang="nl"
+              hreflang="nl"
+              aria-label="NL Nederlands"{{huidig:nl}}
+              >NL</a
+            ><a
+              href="{{pad}}en/index.html"
+              lang="en"
+              hreflang="en"
+              aria-label="EN English"{{huidig:en}}
+              >EN</a
+            ><a
+              href="{{pad}}fr/index.html"
+              lang="fr"
+              hreflang="fr"
+              aria-label="FR Français"{{huidig:fr}}
+              >FR</a
+            >
+          </nav>
+        </div>
       </div>
     </header>
 
@@ -117,8 +129,8 @@
               <div class="hero_orbit" aria-hidden="true"></div>
               <img
                 class="portrait"
-                src="{{pad}}assets/afaf-portret-809.webp"
-                srcset="{{pad}}assets/afaf-portret-384.webp 384w, {{pad}}assets/afaf-portret-544.webp 544w, {{pad}}assets/afaf-portret-809.webp 809w"
+                src="/assets/afaf-portret-809.webp"
+                srcset="/assets/afaf-portret-384.webp 384w, /assets/afaf-portret-544.webp 544w, /assets/afaf-portret-809.webp 809w"
                 sizes="(max-width: 760px) 70vw, (max-width: 1600px) 31vw, 499px"
                 width="809"
                 height="1013"
@@ -131,7 +143,7 @@
         <div class="shell hero_tail">
           <a href="projecten.html#melt" class="hero_feature"
             ><img
-              src="{{pad}}assets/melt-turn-cover-160.webp"
+              src="/assets/melt-turn-cover-160.webp"
               width="160"
               height="90"
               loading="lazy"
@@ -171,8 +183,8 @@
             data-turn="left"
           >
             <img
-              src="{{pad}}assets/melt-turn-cover.webp"
-              srcset="{{pad}}assets/melt-turn-cover-500.webp 500w, {{pad}}assets/melt-turn-cover.webp 880w"
+              src="/assets/melt-turn-cover.webp"
+              srcset="/assets/melt-turn-cover-500.webp 500w, /assets/melt-turn-cover.webp 880w"
               sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
               width="880"
               height="495"
@@ -204,8 +216,8 @@
             data-turn="right"
           >
             <img
-              src="{{pad}}assets/le-grand-chic-journey.webp"
-              srcset="{{pad}}assets/le-grand-chic-journey-500.webp 500w, {{pad}}assets/le-grand-chic-journey-960.webp 960w, {{pad}}assets/le-grand-chic-journey.webp 1600w"
+              src="/assets/le-grand-chic-journey.webp"
+              srcset="/assets/le-grand-chic-journey-500.webp 500w, /assets/le-grand-chic-journey-960.webp 960w, /assets/le-grand-chic-journey.webp 1600w"
               sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
               width="1600"
               height="761"
@@ -237,8 +249,8 @@
             data-turn="hinge"
           >
             <img
-              src="{{pad}}assets/maandbalans-dashboard-1440.webp"
-              srcset="{{pad}}assets/maandbalans-dashboard-480.webp 480w, {{pad}}assets/maandbalans-dashboard-960.webp 960w, {{pad}}assets/maandbalans-dashboard-1440.webp 1440w"
+              src="/assets/maandbalans-dashboard-1440.webp"
+              srcset="/assets/maandbalans-dashboard-480.webp 480w, /assets/maandbalans-dashboard-960.webp 960w, /assets/maandbalans-dashboard-1440.webp 1440w"
               sizes="(max-width: 760px) 90vw, (max-width: 1600px) 44vw, 700px"
               width="1440"
               height="1155"
@@ -270,8 +282,8 @@
             data-turn="dream"
           >
             <img
-              src="{{pad}}assets/dream-garden-lookbook.webp"
-              srcset="{{pad}}assets/dream-garden-lookbook-500.webp 500w, {{pad}}assets/dream-garden-lookbook-800.webp 800w, {{pad}}assets/dream-garden-lookbook.webp 1448w"
+              src="/assets/dream-garden-lookbook.webp"
+              srcset="/assets/dream-garden-lookbook-500.webp 500w, /assets/dream-garden-lookbook-800.webp 800w, /assets/dream-garden-lookbook.webp 1448w"
               sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
               width="1448"
               height="1086"
@@ -300,8 +312,8 @@
             data-turn="left"
           >
             <img
-              src="{{pad}}assets/roast-co-cover.webp"
-              srcset="{{pad}}assets/roast-co-cover-500.webp 500w, {{pad}}assets/roast-co-cover.webp 1280w"
+              src="/assets/roast-co-cover.webp"
+              srcset="/assets/roast-co-cover-500.webp 500w, /assets/roast-co-cover.webp 1280w"
               sizes="(max-width: 760px) 90vw, (max-width: 1600px) 57vw, 910px"
               width="1280"
               height="720"

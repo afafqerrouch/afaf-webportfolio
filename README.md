@@ -1,64 +1,58 @@
 # Afaf Qerrouech — webportfolio
 
-Statische site (GitHub Pages) in drie talen: `index.html` / `projecten.html` (nl), `en/`, `fr/`,
-plus de demo `roast-co/`.
+Site in drie talen (nl, en, fr) met de demo Roast & Co, op **https://afaftech.be**.
+Gebouwd met **Vite** en **TypeScript**, gepubliceerd via GitHub Pages.
 
-## HTML in drie talen
-
-De pagina's `index.html` en `projecten.html` (en hun kopie in `en/` en `fr/`) worden **gegenereerd**.
-Pas ze niet rechtstreeks aan, maar:
-
-- `html/sjablonen/<pagina>.html`: de opbouw van de pagina (één keer, voor alle talen)
-- `html/vertalingen/nl.json`, `en.json`, `fr.json`: de teksten per taal (zelfde sleutels in elk bestand)
-
-Plaatshouders in een sjabloon: `{{t:sleutel}}` (tekst), `{{pad}}` (pad naar de hoofdmap), `{{site}}` (https://afaftech.be, ingesteld in `bouw/site.ts`),
-`{{taal:htmlLang}}`, `{{huidig:nl}}` (markeert de actieve taalknop). De generator staat in `bouw/`.
-
-## CSS
-
-- `gedeeld.css`: kleuren en maten die op beide pagina's terugkomen (laad als eerste)
-- `motion-portfolio.css`: homepagina · `style.css` + `motion-cases.css`: projectenpagina
-- `portfolio-nav.css`: navigatiebalk op beide pagina's
-
-Elke vaste kleur, letterdikte, laag (z-index) en gedeelde maat staat als variabele bovenaan in `:root`.
-De breekpunten staan in een commentaar bovenaan (CSS laat geen variabelen toe in `@media`).
-
-## Code
-
-Alle eigen JavaScript is geschreven in **TypeScript** in `src/` en wordt gebouwd naar `dist/`.
-GitHub Pages bouwt niets zelf: **voer altijd `npm run build` uit vóór je commit**, en commit `dist/` en de gegenereerde pagina's mee.
+## Werken aan de site
 
 ```bash
-npm install        # eenmalig: TypeScript + types van GSAP, Lenis en Node
-npm run build      # html/ → pagina's in 3 talen, en src/ → dist/
-npm run watch      # bouwt de TypeScript opnieuw bij elke wijziging
-npm run check      # controleert alle TypeScript zonder iets te schrijven
+npm install        # eenmalig
+npm run dev        # ontwikkelserver met live herladen → http://localhost:5173
+npm run build      # pagina's maken, alles controleren en de site bouwen in dist/
+npm run preview    # de gebouwde site (dist/) lokaal bekijken
+npm run check      # alleen de TypeScript controleren
 ```
 
-GSAP, ScrollTrigger en Lenis komen via het CDN (zie de `<script>`-tags); npm installeert ze alleen voor de types.
+**Publiceren:** push naar `main`. GitHub Actions (`.github/workflows/publiceer.yml`) voert
+`npm run build` uit en zet `dist/` online. Je commit `dist/` dus níét.
+Eenmalig nodig: *Settings → Pages → Source: GitHub Actions*.
+
+Pas je iets aan in `html/` terwijl `npm run dev` loopt? Voer dan `npm run build:html` uit
+(of herstart `npm run dev`) om de pagina's opnieuw te maken.
+
+## Mappen
 
 ```
-src/
-  paginas/       startpunt per pagina: home.ts, projecten.ts, roastco.ts
-  gedeeld/       hulpjes die meerdere pagina's gebruiken
-  portfolio/
-    draaiing/    draai-animaties bij het scrollen (data-turn)
-    scene/       MELT-scrollscène op de projectenpagina
-    reels.ts, taalwissel.ts
-  roastco/
-    config/      draaiboek: tijden, scrollsleutels, beeldreeksen
-    frames/      frames laden, kiezen en tekenen
-    verhaal/     het scrollverhaal (panelen, labels, stippen, pin)
-    navigatie/   header, ankerlinks, mobiel menu, terug-link
-    menu/        tabs van de menukaart
+html/
+  sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen)
+  vertalingen/     nl.json, en.json, fr.json: de teksten per taal (zelfde sleutels)
+bouw/              generator: maakt uit html/ de pagina's index.html, en/…, fr/… (niet committen)
+src/               alle TypeScript
+  paginas/         startpunt per pagina: home.ts, projecten.ts, roastco.ts
+  gedeeld/         hulpjes voor meerdere pagina's
+  portfolio/       draai-animaties, MELT-scrollscène, reels, taalwissel
+  roastco/         scrollverhaal, frames, navigatie en menu van Roast & Co
+css/
+  paginas/         één ingang per pagina, importeert de rest in de juiste volgorde
+  gedeeld.css      kleuren en maten die op beide pagina's terugkomen
+  home.css · projecten.css · projecten-extra.css · navigatie.css
+roast-co/          de demo (index.html + css/app.css, gebouwd door Tailwind)
+public/            gaat ongewijzigd mee naar de site: beelden, frames, lettertypes, CNAME
+vite.config.ts     welke pagina's Vite bouwt
 ```
+
+Plaatshouders in een sjabloon: `{{t:sleutel}}` (tekst), `{{pad}}` (pad naar de hoofdmap),
+`{{site}}` (https://afaftech.be, ingesteld in `bouw/site.ts`), `{{taal:htmlLang}}`,
+`{{huidig:nl}}` (markeert de actieve taalknop).
+
+Beelden in `public/` gebruik je met een pad vanaf de hoofdmap, bv. `/assets/melt/00.webp`.
 
 ## Afspraken (clean code)
 
 1. Eén bestand = één taak; de bestandsnaam zegt die taak.
 2. Eén functie = één taak, maximaal ± 25 regels.
 3. Functies beginnen met een werkwoord, booleans met is/heeft/mag.
-4. Geen magische getallen: vaste waarden krijgen een naam.
+4. Geen magische getallen: vaste waarden krijgen een naam (in TypeScript een constante, in CSS een variabele in `:root`).
 5. DRY: één regel staat op één plaats.
 6. HTML: herhaalde elementen hebben een `data-id`.
 7. Gedeelde toestand pas je alleen aan via de functies in `*toestand.ts` / `*voorraad.ts`.

@@ -11,14 +11,11 @@
     <title>{{t:afaf-qerrouech-webportfolio-2}}</title>
     <link
       rel="icon"
-      href="{{pad}}assets/aq-logo-icon.png"
+      href="/assets/aq-logo-icon.png"
       type="image/png"
       sizes="96x96"
     />
-    <link rel="stylesheet" href="{{pad}}gedeeld.css" />
-    <link rel="stylesheet" href="{{pad}}style.css?v=2" />
-    <link rel="stylesheet" href="{{pad}}motion-cases.css?v=2" />
-    <link rel="stylesheet" href="{{pad}}portfolio-nav.css?v=3" />
+    <link rel="stylesheet" href="{{pad}}css/paginas/projecten.css" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
@@ -27,7 +24,7 @@
       defer
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
     ></script>
-    <script type="module" src="{{pad}}dist/paginas/projecten.js?v=3"></script>
+    <script type="module" src="{{pad}}src/paginas/projecten.ts"></script>
     <!-- alternates -->
     <link
       rel="alternate"
@@ -56,40 +53,54 @@
       <div class="wrap site-head">
         <a class="wordmark case-brand" href="index.html"
           ><img
-            src="{{pad}}assets/aq-logo-192.webp"
-            srcset="{{pad}}assets/aq-logo-96.webp 96w, {{pad}}assets/aq-logo-192.webp 192w"
+            src="/assets/aq-logo-192.webp"
+            srcset="/assets/aq-logo-96.webp 96w, /assets/aq-logo-192.webp 192w"
             sizes="(max-width: 890px) 63px, (max-width: 1190px) 7vw, 84px"
             width="256"
             height="256"
             alt="Afaf Qerrouech · Portfolio"
         /></a>
-        <nav class="case-main-nav" aria-label="{{t:hoofdnavigatie}}">
-          <a href="#overzicht">{{t:projecten}}</a
-          ><a href="index.html#profiel">{{t:profiel}}</a
-          ><a href="index.html#contact">Contact</a>
-        </nav>
-        <!-- languages -->
-        <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
-          <a
-            href="{{pad}}projecten.html"
-            lang="nl"
-            hreflang="nl"
-            aria-label="NL Nederlands"{{huidig:nl}}
-            >NL</a
-          ><a
-            href="{{pad}}en/projecten.html"
-            lang="en"
-            hreflang="en"
-            aria-label="EN English"{{huidig:en}}
-            >EN</a
-          ><a
-            href="{{pad}}fr/projecten.html"
-            lang="fr"
-            hreflang="fr"
-            aria-label="FR Français"{{huidig:fr}}
-            >FR</a
-          >
-        </nav>
+        <button
+          class="menu-knop"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="hoofdmenu"
+          data-menu-knop
+          hidden
+        >
+          <span class="menu-knop_lijn"></span><span class="menu-knop_lijn"></span
+          ><span class="menu-knop_lijn"></span>
+        </button>
+        <div class="menu-paneel" id="hoofdmenu">
+          <nav class="case-main-nav" aria-label="{{t:hoofdnavigatie}}">
+            <a href="#overzicht">{{t:projecten}}</a
+            ><a href="index.html#profiel">{{t:profiel}}</a
+            ><a href="index.html#contact">Contact</a>
+          </nav>
+          <!-- talen -->
+          <nav class="language-switch" aria-label="{{t:kies-een-taal}}" dir="ltr">
+            <a
+              href="{{pad}}projecten.html"
+              lang="nl"
+              hreflang="nl"
+              aria-label="NL Nederlands"{{huidig:nl}}
+              >NL</a
+            ><a
+              href="{{pad}}en/projecten.html"
+              lang="en"
+              hreflang="en"
+              aria-label="EN English"{{huidig:en}}
+              >EN</a
+            ><a
+              href="{{pad}}fr/projecten.html"
+              lang="fr"
+              hreflang="fr"
+              aria-label="FR Français"{{huidig:fr}}
+              >FR</a
+            >
+          </nav>
+        </div>
       </div>
     </header>
     <main>
@@ -110,7 +121,7 @@
         </div>
         <figure class="hero-figure" data-turn="right">
           <img
-            src="{{pad}}assets/melt-laptop.webp"
+            src="/assets/melt-laptop.webp"
             width="850"
             height="1512"
             alt="{{t:melt-op-een-laptop-in}}"
@@ -168,7 +179,7 @@
                 <div class="visual">
                   <img
                     class="poster"
-                    src="{{pad}}assets/melt/00.webp"
+                    src="/assets/melt/00.webp"
                     alt="{{t:cacaoboon-op-een-warme-lichte}}"
                     width="880"
                     height="495"
@@ -201,7 +212,7 @@
                     aria-pressed="true"
                   >
                     <img
-                      src="{{pad}}assets/melt/00.webp"
+                      src="/assets/melt/00.webp"
                       width="880"
                       height="495"
                       alt=""
@@ -215,7 +226,7 @@
                     aria-pressed="false"
                   >
                     <img
-                      src="{{pad}}assets/melt/08.webp"
+                      src="/assets/melt/08.webp"
                       width="880"
                       height="495"
                       alt=""
@@ -229,7 +240,7 @@
                     aria-pressed="false"
                   >
                     <img
-                      src="{{pad}}assets/melt/18.webp"
+                      src="/assets/melt/18.webp"
                       width="880"
                       height="495"
                       alt=""
@@ -243,7 +254,7 @@
                     aria-pressed="false"
                   >
                     <img
-                      src="{{pad}}assets/melt/33.webp"
+                      src="/assets/melt/33.webp"
                       width="880"
                       height="495"
                       alt=""
@@ -257,7 +268,7 @@
                     aria-pressed="false"
                   >
                     <img
-                      src="{{pad}}assets/melt/56.webp"
+                      src="/assets/melt/56.webp"
                       width="880"
                       height="495"
                       alt=""
@@ -271,7 +282,7 @@
                     aria-pressed="false"
                   >
                     <img
-                      src="{{pad}}assets/melt/83.webp"
+                      src="/assets/melt/83.webp"
                       width="880"
                       height="495"
                       alt=""
@@ -314,7 +325,7 @@
                 playsinline
                 preload="none"
                 aria-label="{{t:laptopreel-van-melt}}"
-                data-src="{{pad}}assets/melt-reel.mp4"
+                data-src="/assets/melt-reel.mp4"
               ></video>
             </details>
           </div>
@@ -323,7 +334,7 @@
           <article class="entry turn-stage" id="tamarind">
             <div class="entry-media tamarind-media" data-turn="left">
               <img
-                src="{{pad}}assets/tamarind-wok.webp"
+                src="/assets/tamarind-wok.webp"
                 width="900"
                 height="1350"
                 alt="{{t:noedels-en-garnalen-vliegen-omhoog}}"
@@ -355,7 +366,7 @@
                   playsinline
                   preload="none"
                   aria-label="{{t:verticale-reel-van-tamarind}}"
-                  data-src="{{pad}}assets/tamarind-reel.mp4"
+                  data-src="/assets/tamarind-reel.mp4"
                 ></video>
               </details>
             </div>
@@ -363,7 +374,7 @@
           <article class="entry lgc-entry turn-stage" id="le-grand-chic">
             <figure class="case-shot" data-turn="right">
               <img
-                src="{{pad}}assets/le-grand-chic-journey.webp"
+                src="/assets/le-grand-chic-journey.webp"
                 width="1600"
                 height="761"
                 alt="{{t:tenues-de-soiree-en-de}}"
@@ -407,9 +418,9 @@
             aria-labelledby="maandbalans-titel"
           >
             <figure class="entry-media balance-app" data-turn="hinge">
-              <a href="{{pad}}assets/maandbalans-dashboard.png"
+              <a href="/assets/maandbalans-dashboard.png"
                 ><img
-                  src="{{pad}}assets/maandbalans-dashboard.png"
+                  src="/assets/maandbalans-dashboard.png"
                   width="1440"
                   height="1155"
                   alt="{{t:maandbalans-dashboard-met-maandtotalen-c}}"
@@ -457,9 +468,9 @@
                 >
               </p>
               <figure class="case-shot">
-                <a href="{{pad}}assets/maandbalans-budgetmelding.png"
+                <a href="/assets/maandbalans-budgetmelding.png"
                   ><img
-                    src="{{pad}}assets/maandbalans-budgetmelding.png"
+                    src="/assets/maandbalans-budgetmelding.png"
                     width="1440"
                     height="900"
                     alt="{{t:bevestigingsvenster-dat-toont-hoeveel-ee}}"
@@ -479,8 +490,8 @@
           >
             <div class="entry-media dream-art" data-turn="dream">
               <img
-                src="{{pad}}assets/dream-garden-lookbook.webp"
-                srcset="{{pad}}assets/dream-garden-lookbook-klein.webp 724w, {{pad}}assets/dream-garden-lookbook.webp 1448w"
+                src="/assets/dream-garden-lookbook.webp"
+                srcset="/assets/dream-garden-lookbook-klein.webp 724w, /assets/dream-garden-lookbook.webp 1448w"
                 sizes="(max-width: 760px) 90vw, 48vw"
                 width="1448"
                 height="1086"
@@ -518,7 +529,7 @@
               </div>
               <figure class="case-shot">
                 <img
-                  src="{{pad}}assets/dream-garden-oogbloem.webp"
+                  src="/assets/dream-garden-oogbloem.webp"
                   width="724"
                   height="543"
                   alt="{{t:koraalkleurige-bloem-met-een-oog}}"
@@ -536,7 +547,7 @@
           >
             <figure class="case-shot" data-turn="left">
               <img
-                src="{{pad}}assets/roast-co-cover.webp"
+                src="/assets/roast-co-cover.webp"
                 width="1280"
                 height="720"
                 loading="lazy"
