@@ -79,7 +79,8 @@ Beelden in `public/` gebruik je met een pad vanaf de hoofdmap, bv. `/assets/melt
 
 ## Beveiliging
 
-- Scripts van de CDN (GSAP, Lenis, Bootstrap Icons) hebben een `integrity`-hash. Verander je een versie,
+- De portfolio en de blog laden geen scripts van buiten: GSAP komt uit npm (`src/gedeeld/gsapglobaal.ts`).
+- De demo Roast & Co laadt GSAP, Lenis en Bootstrap Icons nog van de CDN; die hebben een `integrity`-hash. Verander je een versie,
   maak dan ook een nieuwe hash: `openssl dgst -sha384 -binary node_modules/gsap/dist/gsap.min.js | openssl base64 -A`
   (zet `sha384-` ervoor). Klopt de hash niet, dan laadt de browser het script niet.
 - `html/delen/meta.html` bevat de Content-Security-Policy: alleen eigen bestanden en cdn.jsdelivr.net mogen laden.

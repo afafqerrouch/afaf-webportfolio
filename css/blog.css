@@ -10,7 +10,7 @@
   --blog-papier: var(--linnen);
   --blog-gedempt: #4c5260;
   --blog-lijn: var(--zandlijn);
-  --blog-accent: #b0623d;
+  --blog-accent: #8f4a28;
   --blog-code-achtergrond: #101a2c;
   --blog-code-tekst: #f4efe6;
   --blog-inline-code: #ece5da;
@@ -43,7 +43,7 @@ body { margin: 0; color: var(--blog-inkt); background: var(--blog-papier); font:
 .blog-item h2 a { text-decoration: none; }
 .blog-item h2 a:hover, .blog-item h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .blog-item p { margin: 0; color: var(--blog-gedempt); }
-.blog-leeg { padding-block: 2rem; color: var(--blog-gedempt); }
+.blog-leeg { margin: 3rem 0 0; padding-block: 2rem; border-top: 1px solid var(--blog-lijn); color: var(--blog-gedempt); }
 
 .blog-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
 .blog-tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--blog-lijn); border-radius: 999px; font-size: 0.8rem; }

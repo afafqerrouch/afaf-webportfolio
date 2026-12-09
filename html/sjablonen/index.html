@@ -16,6 +16,15 @@
     <title>{{t:afaf-qerrouech-webontwikkeling}}</title>
     {{deel:meta}}
     {{deel:persoon}}
+    <!-- Het portret bovenaan is het grootste beeld (LCP): meteen beginnen laden, samen met de CSS. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/afaf-portret-809.webp"
+      imagesrcset="/assets/afaf-portret-384.webp 384w, /assets/afaf-portret-544.webp 544w, /assets/afaf-portret-809.webp 809w"
+      imagesizes="(max-width: 760px) 70vw, (max-width: 1600px) 31vw, 499px"
+      fetchpriority="high"
+    />
     <!-- alternates -->
     <link
       rel="alternate"
@@ -44,18 +53,6 @@
       sizes="96x96"
     />
     <link rel="stylesheet" href="{{pad}}css/paginas/home.css" />
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
-      integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
-      integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j"
-      crossorigin="anonymous"
-    ></script>
     <script type="module" src="{{pad}}src/paginas/home.ts"></script>
   </head>
   <body id="boven">
