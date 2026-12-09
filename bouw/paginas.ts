@@ -3,6 +3,8 @@
 export interface Pagina {
   /** Naam van het sjabloon in html/sjablonen/ en van het HTML-bestand. */
   naam: string;
+  /** Pad van de pagina achter het taaladres, zoals in canonical, og:url en sitemap ('' = startpagina). */
+  adres: string;
   /** CSS-klasse die de kop even breed maakt als de inhoud van die pagina. */
   container: string;
   /** Waar het logo naartoe gaat. */
@@ -15,6 +17,7 @@ export interface Pagina {
 export const PAGINAS: readonly Pagina[] = [
   {
     naam: 'index',
+    adres: '',
     container: 'shell',
     logoLink: '#boven',
     linkProjecten: 'projecten.html',
@@ -23,6 +26,7 @@ export const PAGINAS: readonly Pagina[] = [
   },
   {
     naam: 'projecten',
+    adres: 'projecten',
     container: 'wrap',
     logoLink: 'index.html',
     linkProjecten: '#overzicht',
