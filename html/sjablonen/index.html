@@ -377,8 +377,28 @@
             <p>
               {{t:op-zoek-naar-een-junior}}
             </p>
-            <a class="text-link" href="mailto:hello@afaftech.be"
-              >hello@afaftech.be</a
+            <div class="contact_mail">
+              <a class="text-link" href="mailto:hello@afaftech.be" data-kopieer-bron
+                >hello@afaftech.be</a
+              >
+              <button
+                class="kopieer-knop"
+                type="button"
+                data-kopieer-knop
+                aria-live="polite"
+                data-tekst-kopieer="{{t:kopieer}}"
+                data-tekst-gekopieerd="{{t:gekopieerd}}"
+                hidden
+              >
+                {{t:kopieer}}
+              </button>
+            </div>
+            <a
+              class="text-link contact_linkedin"
+              href="https://www.linkedin.com/in/afaf-qerrouech-9548a9139/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn ↗</a
             >
           </div>
         </div>

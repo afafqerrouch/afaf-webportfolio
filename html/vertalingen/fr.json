@@ -129,5 +129,7 @@
   "gsap-scrolltrigger-koppelt-de-scrollposi": "GSAP ScrollTrigger relie le défilement aux images WebP du canvas et révèle le texte de chaque scène. Lenis fluidifie le défilement. Si la réduction des animations est activée, des images fixes s’affichent.",
   "open-de-interactieve-demo-engels": "Ouvrir la démo interactive (en anglais)",
   "terug-naar-portfolio": "Retour au portfolio",
-  "functie-voor-google": "Développeuse web"
+  "functie-voor-google": "Développeuse web",
+  "kopieer": "Copier",
+  "gekopieerd": "Copié !"
 }

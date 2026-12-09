@@ -129,5 +129,7 @@
   "gsap-scrolltrigger-koppelt-de-scrollposi": "GSAP ScrollTrigger koppelt de scrollpositie aan WebP-beelden op een canvas en laat de bijbehorende tekst per scène verschijnen. Lenis verzorgt de vloeiende scroll. Bij een voorkeur voor minder beweging krijg je stilstaande beelden.",
   "open-de-interactieve-demo-engels": "Open de interactieve demo (Engels)",
   "terug-naar-portfolio": "Terug naar portfolio",
-  "functie-voor-google": "Webontwikkelaar"
+  "functie-voor-google": "Webontwikkelaar",
+  "kopieer": "Kopieer",
+  "gekopieerd": "Gekopieerd!"
 }
