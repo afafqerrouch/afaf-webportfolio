@@ -9,7 +9,6 @@ export function startNavigatiemenu(): void {
   const knop = kop?.querySelector<HTMLButtonElement>('[data-menu-knop]');
   const menu = kop?.querySelector<HTMLElement>('.menu-paneel');
   if (!kop || !knop || !menu) return;
-  knop.hidden = false; // zonder JavaScript blijft de knop weg en staat het menu gewoon open
   startHamburgermenu({
     knop,
     menu,

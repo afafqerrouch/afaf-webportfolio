@@ -37,7 +37,9 @@ export function schrijfBlogpaginas(posts: BlogPost[], context: Taalcontext): voi
 
 function schrijfOverzicht(posts: BlogPost[], context: Taalcontext): void {
   const html = vulBlogSjabloonIn('blog-overzicht', 'blog/', context, {
-    lijst: posts.length ? posts.map(maakLijstItem).join('\n') : '<p class="blog-leeg">De eerste post komt eraan.</p>',
+    lijst: posts.length
+      ? `<ol class="blog-lijst" reversed>\n${posts.map(maakLijstItem).join('\n')}\n      </ol>`
+      : '<p class="blog-leeg">De eerste post komt eraan.</p>',
   });
   writeFileSync(`${BLOG_UITMAP}/index.html`, html);
 }

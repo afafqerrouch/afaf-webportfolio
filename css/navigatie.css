@@ -106,7 +106,8 @@
     z-index: var(--laag-menu);
   }
 
-  /* Zonder JavaScript (geen data-menu): alles blijft zichtbaar en loopt door op een nieuwe rij. */
+  /* Zonder data-menu (oude HTML): alles blijft zichtbaar en loopt door op een nieuwe rij.
+     Zonder JavaScript zorgt de <noscript>-regel in html/delen/meta.html daarvoor. */
   .portfolio-nav:not([data-menu]) .topbar_inner {
     flex-wrap: wrap;
   }
