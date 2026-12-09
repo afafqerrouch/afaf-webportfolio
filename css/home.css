@@ -172,6 +172,10 @@ a { color: inherit; }
 .contact .display { font-size: clamp(3.35rem, 6.85vw, 7.7rem); }
 .contact_grid { align-items: end; }
 .contact_copy p { max-width: 28rem; margin-bottom: 0.65rem; }
+.contact_mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.contact_linkedin { margin-top: 0.9rem; }
+.kopieer-knop { min-height: var(--tikdoel); padding-inline: 1rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: var(--tekst-klein); cursor: pointer; }
+.kopieer-knop:hover, .kopieer-knop:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .footer { background: var(--night-deep); }
 .footer_inner { min-height: 5rem; padding-block: 0.5rem; font-size: var(--tekst-klein); }
 

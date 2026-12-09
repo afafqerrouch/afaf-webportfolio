@@ -129,5 +129,7 @@
   "gsap-scrolltrigger-koppelt-de-scrollposi": "GSAP ScrollTrigger maps the scroll position to WebP frames on a canvas and reveals each scene’s text. Lenis smooths the scrolling. People who prefer reduced motion see still images.",
   "open-de-interactieve-demo-engels": "Open the interactive demo",
   "terug-naar-portfolio": "Back to the portfolio",
-  "functie-voor-google": "Web developer"
+  "functie-voor-google": "Web developer",
+  "kopieer": "Copy",
+  "gekopieerd": "Copied!"
 }
