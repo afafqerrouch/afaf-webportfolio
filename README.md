@@ -26,7 +26,8 @@ Pas je iets aan in `html/` terwijl `npm run dev` loopt? Voer dan `npm run build:
 html/
   sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen)
   delen/           stukken die op meer pagina's staan: kop.html (logo, menu, talen),
-                   meta.html (CSP-beveiliging, canonical, deelbeeld voor sociale media)
+                   meta.html (CSP-beveiliging, canonical, deelbeeld voor sociale media),
+                   persoon.html (gegevens voor Google over wie je bent; alleen op de startpagina)
   vertalingen/     nl.json, en.json, fr.json: de teksten per taal (zelfde sleutels)
 bouw/              generator: maakt uit html/ de pagina's index.html, en/…, fr/… en public/sitemap.xml (niet committen)
 src/               alle TypeScript
