@@ -1,7 +1,8 @@
-/** Bouwt elke pagina in elke taal: html/sjablonen/ + html/vertalingen/ → index.html, en/…, fr/… */
+/** Bouwt elke pagina in elke taal: html/sjablonen/ + html/vertalingen/ → index.html, en/…, fr/…, en daarna de sitemap. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { voegDelenIn } from './delen.js';
 import { PAGINAS, type Pagina } from './paginas.js';
+import { schrijfSitemap } from './sitemap.js';
 import { vulSjabloonIn } from './sjabloon.js';
 import { TALEN, type Taal } from './talen.js';
 import { controleerZelfdeSleutels, leesWoordenboek, type Woordenboek } from './woordenboek.js';
@@ -34,3 +35,4 @@ function voegWaarschuwingToe(html: string): string {
 }
 
 bouwAllePaginas();
+schrijfSitemap();

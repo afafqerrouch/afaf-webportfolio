@@ -3,7 +3,7 @@
  *   {{t:sleutel}}            tekst uit het woordenboek
  *   {{pad}}                  pad terug naar de hoofdmap
  *   {{site}}                 adres van de live site (bv. in hreflang-links)
- *   {{taal:eigenschap}}      een eigenschap van de taal (bv. htmlLang)
+ *   {{taal:eigenschap}}      een eigenschap van de taal (bv. htmlLang, map)
  *   {{huidig:code}}          aria-current="true" op de knop van de huidige taal
  *   {{pagina:eigenschap}}    iets dat per pagina verschilt (zie bouw/paginas.ts)
  */
@@ -13,7 +13,7 @@ import type { Taal } from './talen.js';
 import type { Woordenboek } from './woordenboek.js';
 
 const PLAATSHOUDER = /\{\{(\w+)(?::([\w-]+))?\}\}/g;
-const TAALEIGENSCHAPPEN = ['htmlLang', 'roastcoParameter'] as const;
+const TAALEIGENSCHAPPEN = ['htmlLang', 'map', 'roastcoParameter'] as const;
 
 interface Context {
   taal: Taal;

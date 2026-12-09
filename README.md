@@ -25,9 +25,10 @@ Pas je iets aan in `html/` terwijl `npm run dev` loopt? Voer dan `npm run build:
 ```
 html/
   sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen)
-  delen/           stukken die op meer pagina's staan, bv. kop.html (logo, menu, talen)
+  delen/           stukken die op meer pagina's staan: kop.html (logo, menu, talen),
+                   meta.html (CSP-beveiliging, canonical, deelbeeld voor sociale media)
   vertalingen/     nl.json, en.json, fr.json: de teksten per taal (zelfde sleutels)
-bouw/              generator: maakt uit html/ de pagina's index.html, en/…, fr/… (niet committen)
+bouw/              generator: maakt uit html/ de pagina's index.html, en/…, fr/… en public/sitemap.xml (niet committen)
 src/               alle TypeScript
   paginas/         startpunt per pagina: home.ts, projecten.ts, roastco.ts
   gedeeld/         hulpjes voor meerdere pagina's
@@ -38,7 +39,8 @@ css/
   gedeeld.css      kleuren en maten die op beide pagina's terugkomen
   home.css · projecten.css · projecten-extra.css · navigatie.css
 roast-co/          de demo (index.html + css/app.css, gebouwd door Tailwind)
-public/            gaat ongewijzigd mee naar de site: beelden, frames, lettertypes, CNAME
+public/            gaat ongewijzigd mee naar de site: beelden, frames, lettertypes, CNAME,
+                   404.html (eigen foutpagina) en robots.txt
 vite.config.ts     welke pagina's Vite bouwt
 ```
 
@@ -58,3 +60,11 @@ Beelden in `public/` gebruik je met een pad vanaf de hoofdmap, bv. `/assets/melt
 5. DRY: één regel staat op één plaats.
 6. HTML: herhaalde elementen hebben een `data-id`.
 7. Gedeelde toestand pas je alleen aan via de functies in `*toestand.ts` / `*voorraad.ts`.
+
+## Beveiliging
+
+- Scripts van de CDN (GSAP, Lenis, Bootstrap Icons) hebben een `integrity`-hash. Verander je een versie,
+  maak dan ook een nieuwe hash: `openssl dgst -sha384 -binary node_modules/gsap/dist/gsap.min.js | openssl base64 -A`
+  (zet `sha384-` ervoor). Klopt de hash niet, dan laadt de browser het script niet.
+- `html/delen/meta.html` bevat de Content-Security-Policy: alleen eigen bestanden en cdn.jsdelivr.net mogen laden.
+  Voeg je een nieuwe externe dienst toe (bv. een formulier of video van YouTube), zet dat adres dan ook in de CSP.
