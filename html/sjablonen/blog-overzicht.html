@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{taal:htmlLang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2c" />
+    <meta
+      name="description"
+      content="Wat ik leer als webontwikkelaar in opleiding: korte notities over TypeScript, React, SQL en meer, in mijn eigen woorden."
+    />
+    <meta property="og:title" content="Blog · Afaf Qerrouech" />
+    <meta
+      property="og:description"
+      content="Wat ik leer als webontwikkelaar in opleiding, in mijn eigen woorden."
+    />
+    <title>Blog · Afaf Qerrouech</title>
+    {{deel:meta}}
+    <link rel="icon" href="/assets/aq-logo-icon.png" type="image/png" sizes="96x96" />
+    <link rel="stylesheet" href="/css/paginas/blog.css" />
+    <script type="module" src="/src/paginas/blog.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhoud">{{t:ga-naar-de-inhoud}}</a>
+    {{deel:blog-kop}}
+
+    <main id="inhoud" class="blog-breedte blog" tabindex="-1">
+      <header class="blog-intro">
+        <p class="blog-label">Blog</p>
+        <h1>Wat ik <em>leer</em></h1>
+        <p>
+          Ik volg de opleiding Full Stack &amp; AI bij Syntra West. Hier schrijf ik op wat ik
+          leer, in mijn eigen woorden: wat het is, een voorbeeld en wat ik eerst fout deed.
+        </p>
+      </header>
+
+      <ol class="blog-lijst" reversed>
+[[blog:lijst]]
+      </ol>
+    </main>
+
+    <footer class="blog-voet">
+      <div class="blog-breedte">
+        <a href="/">afaftech.be</a>
+        <a href="mailto:hello@afaftech.be">hello@afaftech.be</a>
+      </div>
+    </footer>
+  </body>
+</html>

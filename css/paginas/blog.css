@@ -1,0 +1,4 @@
+/* Ingang voor de blog. De volgorde telt: latere bestanden winnen bij gelijke selectors. */
+@import "../gedeeld.css";
+@import "../blog.css";
+@import "../navigatie.css";
