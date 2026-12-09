@@ -1,0 +1,80 @@
+/* =========================================================================
+   Blog (blog/index.html en blog/<post>.html), alleen in het Nederlands.
+   Rustige leespagina: smalle kolom, grote koppen in Instrument Serif.
+   Breekpunt: 600px (kleinere koppen en minder ruimte op gsm).
+   ========================================================================= */
+
+:root {
+  color-scheme: light;
+  --blog-inkt: var(--marineblauw);
+  --blog-papier: var(--linnen);
+  --blog-gedempt: #4c5260;
+  --blog-lijn: var(--zandlijn);
+  --blog-accent: #b0623d;
+  --blog-code-achtergrond: #101a2c;
+  --blog-code-tekst: #f4efe6;
+  --blog-inline-code: #ece5da;
+  --blog-leesbreedte: 44rem;
+  --blog-rand: clamp(1.1rem, 4vw, 2.5rem);
+  --blog-afronding: 0.35rem;
+}
+
+html { background: var(--blog-papier); }
+a { color: inherit; }
+body { margin: 0; color: var(--blog-inkt); background: var(--blog-papier); font: 400 1.0625rem/1.7 var(--sans); }
+
+.skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: fixed; top: 0.6rem; left: 0.6rem; z-index: 100; padding: 0.6rem; color: var(--blog-inkt); background: var(--blog-papier); }
+
+.blog-breedte { width: 100%; max-width: var(--blog-leesbreedte); margin-inline: auto; padding-inline: var(--blog-rand); box-sizing: border-box; }
+.portfolio-nav .blog-breedte { max-width: 72rem; }
+.blog { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.blog:focus { outline: none; }
+
+/* Overzicht */
+.blog-label { margin: 0 0 0.5rem; font-size: var(--tekst-klein); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blog-accent); }
+.blog-intro h1 { margin: 0 0 1rem; font: 400 clamp(3rem, 9vw, 5.5rem)/0.95 var(--serif); }
+.blog-intro h1 em { font-style: italic; }
+.blog-intro p:last-child { margin: 0; color: var(--blog-gedempt); }
+.blog-lijst { margin: 3rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--blog-lijn); }
+.blog-item { padding-block: 1.6rem; border-bottom: 1px solid var(--blog-lijn); }
+.blog-item time { font-size: var(--tekst-klein); color: var(--blog-gedempt); }
+.blog-item h2 { margin: 0.2rem 0 0.4rem; font: 400 clamp(1.7rem, 4vw, 2.2rem)/1.15 var(--serif); }
+.blog-item h2 a { text-decoration: none; }
+.blog-item h2 a:hover, .blog-item h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.blog-item p { margin: 0; color: var(--blog-gedempt); }
+.blog-leeg { padding-block: 2rem; color: var(--blog-gedempt); }
+
+.blog-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.blog-tags li { padding: 0.15rem 0.6rem; border: 1px solid var(--blog-lijn); border-radius: 999px; font-size: 0.8rem; }
+
+/* Eén post */
+.blog-terug { margin: 0 0 2rem; font-size: var(--tekst-klein); }
+.blog-terug:last-child { margin: 3rem 0 0; }
+.blog-terug a { text-underline-offset: 0.25em; }
+.blog-post_kop { padding-bottom: 1.6rem; margin-bottom: 2rem; border-bottom: 1px solid var(--blog-lijn); }
+.blog-post_kop h1 { margin: 0 0 0.6rem; font: 400 clamp(2.4rem, 7vw, 4rem)/1.02 var(--serif); text-wrap: balance; }
+.blog-post_meta { margin: 0; font-size: var(--tekst-klein); color: var(--blog-gedempt); }
+
+.blog-tekst h2 { margin: 2.4rem 0 0.6rem; font: 400 clamp(1.7rem, 4vw, 2.1rem)/1.15 var(--serif); }
+.blog-tekst h3 { margin: 1.8rem 0 0.4rem; font-size: 1.1rem; }
+.blog-tekst p, .blog-tekst ul, .blog-tekst ol { margin: 0 0 1.1rem; }
+.blog-tekst li { margin-bottom: 0.3rem; }
+.blog-tekst a { color: var(--blog-inkt); text-underline-offset: 0.2em; }
+.blog-tekst blockquote { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 3px solid var(--blog-accent); color: var(--blog-gedempt); }
+.blog-tekst img { max-width: 100%; height: auto; border-radius: var(--blog-afronding); }
+.blog-tekst :not(pre) > code { padding: 0.1rem 0.35rem; border-radius: 0.25rem; background: var(--blog-inline-code); font-size: 0.92em; }
+.blog-tekst pre { margin: 0 0 1.3rem; padding: 1rem 1.1rem; overflow-x: auto; border-radius: var(--blog-afronding); background: var(--blog-code-achtergrond); color: var(--blog-code-tekst); font-size: 0.9rem; line-height: 1.55; }
+.blog-tekst code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.blog-tekst table { width: 100%; margin: 0 0 1.3rem; border-collapse: collapse; font-size: 0.95rem; }
+.blog-tekst th, .blog-tekst td { padding: 0.45rem 0.6rem; border: 1px solid var(--blog-lijn); text-align: left; vertical-align: top; }
+
+/* Voet */
+.blog-voet { padding-block: 2rem; border-top: 1px solid var(--blog-lijn); font-size: var(--tekst-klein); }
+.blog-voet .blog-breedte { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.blog-voet a { color: var(--blog-inkt); }
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .blog-lijst { margin-top: 2rem; }
+}

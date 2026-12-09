@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{taal:htmlLang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2c" />
+    <meta name="description" content="[[blog:samenvatting]]" />
+    <meta property="og:title" content="[[blog:titel]]" />
+    <meta property="og:description" content="[[blog:samenvatting]]" />
+    <title>[[blog:titel]] · Afaf Qerrouech</title>
+    {{deel:meta}}
+    <link rel="icon" href="/assets/aq-logo-icon.png" type="image/png" sizes="96x96" />
+    <link rel="stylesheet" href="/css/paginas/blog.css" />
+    <script type="module" src="/src/paginas/blog.ts"></script>
+    <script type="application/ld+json">[[blog:gegevens]]</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhoud">{{t:ga-naar-de-inhoud}}</a>
+    {{deel:blog-kop}}
+
+    <main id="inhoud" class="blog-breedte blog" tabindex="-1">
+      <p class="blog-terug"><a href="/blog/">← Alle blogposts</a></p>
+      <article class="blog-post">
+        <header class="blog-post_kop">
+          <h1>[[blog:titel]]</h1>
+          <p class="blog-post_meta">
+            <time datetime="[[blog:datum]]">[[blog:datum-leesbaar]]</time>
+          </p>
+          [[blog:tags]]
+        </header>
+        <div class="blog-tekst">
+[[blog:inhoud]]
+        </div>
+      </article>
+      <p class="blog-terug"><a href="/blog/">← Alle blogposts</a></p>
+    </main>
+
+    <footer class="blog-voet">
+      <div class="blog-breedte">
+        <a href="/">afaftech.be</a>
+        <a href="mailto:hello@afaftech.be">hello@afaftech.be</a>
+      </div>
+    </footer>
+  </body>
+</html>

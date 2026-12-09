@@ -1,5 +1,7 @@
-/** Bouwt elke pagina in elke taal: html/sjablonen/ + html/vertalingen/ → index.html, en/…, fr/…, en daarna de sitemap. */
+/** Bouwt elke pagina in elke taal (html/sjablonen/ + html/vertalingen/ → index.html, en/…, fr/…), de blog (inhoud/blog/ → blog/) en de sitemap. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { schrijfBlogpaginas } from './blogpaginas.js';
+import { leesBlogposts } from './blogposts.js';
 import { voegDelenIn } from './delen.js';
 import { PAGINAS, type Pagina } from './paginas.js';
 import { schrijfSitemap } from './sitemap.js';
@@ -12,6 +14,8 @@ const VERTALINGEN = 'html/vertalingen';
 const DELEN = 'html/delen';
 const WAARSCHUWING = '<!-- Gegenereerd door "npm run build:html". Pas html/sjablonen/ of html/vertalingen/ aan, niet dit bestand. -->\n';
 
+const BLOG_TAAL = 'nl';
+
 function bouwAllePaginas(): void {
   const woordenboeken = new Map(TALEN.map((taal) => [taal, leesWoordenboek(VERTALINGEN, taal)] as const));
   controleerZelfdeSleutels(woordenboeken);
@@ -19,6 +23,16 @@ function bouwAllePaginas(): void {
     const sjabloon = voegDelenIn(readFileSync(`${SJABLONEN}/${pagina.naam}.html`, 'utf-8'), DELEN);
     for (const [taal, woordenboek] of woordenboeken) schrijfPagina(pagina, sjabloon, taal, woordenboek);
   }
+  bouwBlog(woordenboeken);
+}
+
+function bouwBlog(woordenboeken: Map<Taal, Woordenboek>): void {
+  const taal = TALEN.find((kandidaat) => kandidaat.code === BLOG_TAAL);
+  const woordenboek = taal && woordenboeken.get(taal);
+  if (!taal || !woordenboek) throw new Error(`Taal "${BLOG_TAAL}" voor de blog ontbreekt in bouw/talen.ts.`);
+  const posts = leesBlogposts();
+  schrijfBlogpaginas(posts, { taal, woordenboek });
+  schrijfSitemap(posts);
 }
 
 function schrijfPagina(pagina: Pagina, sjabloon: string, taal: Taal, woordenboek: Woordenboek): void {
@@ -35,4 +49,3 @@ function voegWaarschuwingToe(html: string): string {
 }
 
 bouwAllePaginas();
-schrijfSitemap();

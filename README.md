@@ -20,16 +20,31 @@ Eenmalig nodig: *Settings → Pages → Source: GitHub Actions*.
 Pas je iets aan in `html/` terwijl `npm run dev` loopt? Voer dan `npm run build:html` uit
 (of herstart `npm run dev`) om de pagina's opnieuw te maken.
 
+## Een blogpost schrijven (alleen Nederlands)
+
+1. Kopieer `inhoud/blog/_sjabloon.md` en noem de kopie `JJJJ-MM-DD-korte-naam.md`,
+   bv. `inhoud/blog/2026-12-10-sql-joins.md` (kleine letters, cijfers en `-`, geen spaties).
+2. Vul bovenaan `titel`, `samenvatting` en `tags` in, en schrijf je tekst eronder (Markdown).
+3. Bekijken: `npm run dev` → http://localhost:5173/blog/
+4. Online zetten: `git add .` → `git commit -m "Blog: sql joins"` → `git push`. Na ± 2 minuten staat het op afaftech.be/blog.
+
+De datum komt uit de bestandsnaam. Bestanden die met `_` beginnen, worden niet gepubliceerd (handig voor concepten).
+De blog verschijnt vanzelf in de lijst, in de sitemap voor Google en krijgt gegevens voor Google (BlogPosting).
+
 ## Mappen
 
 ```
+inhoud/blog/       je blogposts als .md-bestanden (zie hierboven)
 html/
-  sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen)
+  sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen),
+                   en blog-overzicht.html / blog-post.html
   delen/           stukken die op meer pagina's staan: kop.html (logo, menu, talen),
                    meta.html (CSP-beveiliging, canonical, deelbeeld voor sociale media),
-                   persoon.html (gegevens voor Google over wie je bent; alleen op de startpagina)
+                   persoon.html (gegevens voor Google over wie je bent; alleen op de startpagina),
+                   blog-kop.html (kop van de blog, zonder taalknoppen)
   vertalingen/     nl.json, en.json, fr.json: de teksten per taal (zelfde sleutels)
-bouw/              generator: maakt uit html/ de pagina's index.html, en/…, fr/… en public/sitemap.xml (niet committen)
+bouw/              generator: maakt uit html/ en inhoud/blog/ de pagina's index.html, en/…, fr/…, blog/… en public/sitemap.xml
+                   (die gemaakte bestanden commit je niet)
 src/               alle TypeScript
   paginas/         startpunt per pagina: home.ts, projecten.ts, roastco.ts
   gedeeld/         hulpjes voor meerdere pagina's
