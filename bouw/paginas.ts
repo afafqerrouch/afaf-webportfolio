@@ -7,7 +7,7 @@ export interface Pagina {
   adres: string;
   /** CSS-klasse die de kop even breed maakt als de inhoud van die pagina. */
   container: string;
-  /** Waar het logo naartoe gaat. */
+  /** Waar het logo naartoe gaat. Links zonder .html, zoals in canonical en sitemap (Google ziet zo één adres per pagina). */
   logoLink: string;
   linkProjecten: string;
   linkOverMij: string;
@@ -20,7 +20,7 @@ export const PAGINAS: readonly Pagina[] = [
     adres: '',
     container: 'shell',
     logoLink: '#boven',
-    linkProjecten: 'projecten.html',
+    linkProjecten: 'projecten',
     linkOverMij: '#profiel',
     linkContact: '#contact',
   },
@@ -28,9 +28,9 @@ export const PAGINAS: readonly Pagina[] = [
     naam: 'projecten',
     adres: 'projecten',
     container: 'wrap',
-    logoLink: 'index.html',
+    logoLink: './',
     linkProjecten: '#overzicht',
-    linkOverMij: 'index.html#profiel',
-    linkContact: 'index.html#contact',
+    linkOverMij: './#profiel',
+    linkContact: './#contact',
   },
 ];

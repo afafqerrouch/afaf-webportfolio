@@ -71,7 +71,7 @@ function maakBlogPagina(adres: string): Pagina {
     adres,
     container: 'blog-breedte',
     logoLink: '/',
-    linkProjecten: '/projecten.html',
+    linkProjecten: '/projecten',
     linkOverMij: '/#profiel',
     linkContact: '/#contact',
   };
