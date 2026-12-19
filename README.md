@@ -79,9 +79,11 @@ Beelden in `public/` gebruik je met een pad vanaf de hoofdmap, bv. `/assets/melt
 
 ## Beveiliging
 
-- De portfolio en de blog laden geen scripts van buiten: GSAP komt uit npm (`src/gedeeld/gsapglobaal.ts`).
-- De demo Roast & Co laadt GSAP, Lenis en Bootstrap Icons nog van de CDN; die hebben een `integrity`-hash. Verander je een versie,
-  maak dan ook een nieuwe hash: `openssl dgst -sha384 -binary node_modules/gsap/dist/gsap.min.js | openssl base64 -A`
-  (zet `sha384-` ervoor). Klopt de hash niet, dan laadt de browser het script niet.
-- `html/delen/meta.html` bevat de Content-Security-Policy: alleen eigen bestanden en cdn.jsdelivr.net mogen laden.
-  Voeg je een nieuwe externe dienst toe (bv. een formulier of video van YouTube), zet dat adres dan ook in de CSP.
+- Geen enkele pagina laadt scripts, stijlen of lettertypes van buiten. GSAP, Lenis en Bootstrap Icons komen uit npm
+  (`src/gedeeld/gsapglobaal.ts`, `src/gedeeld/lenisglobaal.ts`, de import in `src/paginas/roastco.ts`) en zitten in de eigen bundel.
+- De Content-Security-Policy (CSP) laat alleen eigen bestanden toe. Ze staat op twee plaatsen: `html/delen/meta.html`
+  (portfolio en blog) en bovenaan `roast-co/index.html` (de demo). Pas je de ene aan, pas dan ook de andere aan.
+  Voeg je een externe dienst toe (bv. een formulier of video van YouTube), zet dat adres dan ook in de CSP.
+- De formulieren van Roast & Co versturen niets (`src/roastco/formulieren/demoformulieren.ts`): ze tonen alleen een demo-melding.
+- `.github/dependabot.yml` controleert elke week de pakketten en maakt een pull request bij een nieuwe versie.
+  Zelf controleren kan met `npm audit`.
