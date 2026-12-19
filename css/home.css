@@ -178,6 +178,7 @@ a { color: inherit; }
 .kopieer-knop:hover, .kopieer-knop:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .footer { background: var(--night-deep); }
 .footer_inner { min-height: 5rem; padding-block: 0.5rem; font-size: var(--tekst-klein); }
+.footer_privacy { padding-bottom: 1.5rem; font-size: var(--tekst-klein); opacity: 0.8; }
 
 @media (max-width: 960px) {
   .hero_grid { min-height: 0; }
