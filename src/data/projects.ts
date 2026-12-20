@@ -23,6 +23,8 @@ export const projects: Project[] = [
     category: 'FRONTEND / MOTIONPROTOTYPE',
     description:
       'Een Franstalig prototype voor een cursus patroontekenen, met zes modules en een 3D-canvas voor de patroonboeken. Elke module heeft een eigen accentkleur.',
+    url: '/le-grand-chic/index.html',
+    linkLabel: 'BEKIJK PROTOTYPE',
     tech: ['HTML', 'CSS', 'Three.js', 'GSAP'],
     metrics: [
       { label: 'TYPE', value: 'Motionprototype' },
@@ -51,6 +53,8 @@ export const projects: Project[] = [
     category: 'MOTIONSTUDIE / INTERACTIEF LOOKBOOK',
     description:
       'Een studie voor HIJOY over bladeren door een modecollectie met de scroll. Het lookbook blijft staan terwijl de beeldlagen schuiven en zoomen; een bloem met een oog vormt de overgang.',
+    url: '/dream-garden/index3.html',
+    linkLabel: 'BEKIJK DEMO',
     tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'Tailwind CSS'],
     metrics: [
       { label: 'TYPE', value: 'Motionstudie' },
@@ -76,16 +80,31 @@ export const projects: Project[] = [
   {
     number: '06',
     title: 'Tamarind',
-    category: 'WEBPRESENTATIE / REEL',
+    category: 'FRONTEND / SCROLLANIMATIE',
     description:
-      'Een korte verticale video van een bestaande website, gemaakt op basis van een opname van de originele site. Het ontwerp zelf bleef ongewijzigd.',
-    url: '/video/tamarind-reel.mp4',
-    linkLabel: 'BEKIJK DE REEL',
-    tech: ['Reel', 'Verticale video', 'Schermopname'],
+      'Een website voor Tamarind, een wok & noodle bar. De hero vertelt in drie stappen hoe een pad thai ontstaat: de worp, de ingrediëntendans en het meesterwerk. Daarna volgen de kaart, reserveren en contact.',
+    url: 'https://syntrawestcloud.be/fullstack/2026/afaf/spaghetti/',
+    linkLabel: 'BEKIJK LIVE',
+    tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'Lenis', 'Canvas'],
     metrics: [
-      { label: 'TYPE', value: 'Webpresentatie' },
-      { label: 'FORMAAT', value: 'Verticale video' },
-      { label: 'BRON', value: 'Opname van de site' },
+      { label: 'TYPE', value: 'Website' },
+      { label: 'BEWEGING', value: 'Scrollgestuurd canvas' },
+      { label: 'INHOUD', value: 'Kaart en reserveren' },
+    ],
+  },
+  {
+    number: '07',
+    title: 'Velaro Aurea GTS',
+    category: 'CONCEPTSITE / LEERPROJECT',
+    description:
+      'Een productsite voor een fictieve sportieve SUV. Je draait de wagen 360 graden rond, wisselt tussen drie rijmodi, start een 0–100-animatie en stelt kleur en pakketten zelf samen.',
+    url: 'https://syntrawestcloud.be/fullstack/2026/afaf/velaro/',
+    linkLabel: 'BEKIJK LIVE',
+    tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'SplitText', 'Lenis', 'Blender'],
+    metrics: [
+      { label: 'TYPE', value: 'Leerproject' },
+      { label: 'INTERACTIE', value: '360° en configurator' },
+      { label: 'BEELD', value: 'Gerenderd in Blender' },
     ],
   },
 ];

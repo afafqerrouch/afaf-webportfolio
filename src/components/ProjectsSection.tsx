@@ -58,7 +58,7 @@ function ProjectsSection() {
             className="text-xs sm:text-sm font-light text-[#A8988B] max-w-sm mt-4 md:mt-0 leading-relaxed"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            Scroll verder om de kaarten te zien stapelen. Zes projecten, van prototype tot werkende webapp.
+            Scroll verder om de kaarten te zien stapelen. Zeven projecten, van prototype tot werkende webapp.
           </p>
         </motion.div>
 
