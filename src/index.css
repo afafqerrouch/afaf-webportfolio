@@ -81,13 +81,26 @@ textarea:focus-visible {
   animation: zweef 4.5s ease-in-out infinite;
 }
 
-/* De eigen cursor in de hero volgt de muis met een kleine vertraging. */
-.hero-cursor {
+/* Het gouden punt volgt de muis met een kleine vertraging (zie CustomCursor.tsx). */
+.eigen-cursor-punt {
   transition:
     transform 0.12s ease-out,
     width 0.2s ease-out,
     height 0.2s ease-out,
-    background-color 0.2s ease-out;
+    background-color 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+
+/* De gewone pijl verdwijnt op de hele site, behalve in tekstvakken. */
+.eigen-cursor,
+.eigen-cursor * {
+  cursor: none;
+}
+
+.eigen-cursor input,
+.eigen-cursor textarea,
+.eigen-cursor select {
+  cursor: auto;
 }
 
 /* Wie "minder beweging" heeft ingesteld, ziet alles meteen, zonder animatie. */

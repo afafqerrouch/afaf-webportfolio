@@ -7,7 +7,7 @@ export const skillBlocks: SkillBlock[] = [
     badge: 'DE BASIS',
     stat: 'RESPONSIVE',
     description:
-      "Pagina's opgebouwd uit herbruikbare componenten, met types die fouten tonen voor de pagina opent en opmaak rechtstreeks bij het element.",
+      "Hiermee bouw ik de pagina's die je ziet. TypeScript verwittigt me als ik een fout typ, nog voor ik de pagina open.",
     items: ['HTML & CSS', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'],
     colSpan: 'lg:col-span-7',
   },
@@ -16,7 +16,7 @@ export const skillBlocks: SkillBlock[] = [
     badge: 'MOTION',
     stat: 'SCROLLGESTUURD',
     description:
-      'Animaties die het tempo van de scroll volgen, met een stilstaande versie voor wie minder beweging wil.',
+      'Voor alles wat beweegt als je scrolt. Wie liever geen beweging wil, krijgt stilstaande beelden.',
     items: ['GSAP', 'ScrollTrigger', 'Lenis', 'Canvas'],
     colSpan: 'lg:col-span-5',
   },
@@ -25,7 +25,7 @@ export const skillBlocks: SkillBlock[] = [
     badge: 'DATABANK',
     stat: 'POSTGRESQL',
     description:
-      'Gegevens opvragen en bewaren in een databank, met gebruikersaccounts achter de interface.',
+      'Om gegevens te bewaren en weer op te vragen, bijvoorbeeld de uitgaven in Maandbalans.',
     items: ['SQL', 'PostgreSQL', 'Supabase'],
     colSpan: 'lg:col-span-5',
   },
@@ -34,7 +34,7 @@ export const skillBlocks: SkillBlock[] = [
     badge: 'VERSIEBEHEER',
     stat: 'STAP VOOR STAP',
     description:
-      'Elke werkende stap bewaard als herstelpunt, en online gezet via GitHub Pages.',
+      'Ik bewaar elke stap die werkt met Git. Zo kan ik altijd terug als iets stukgaat. Online zetten doe ik via GitHub Pages.',
     items: ['Git', 'GitHub', 'Vite'],
     colSpan: 'lg:col-span-7',
   },

@@ -52,10 +52,10 @@ function ProjectsSection() {
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-              GESELECTEERD WERK.
+              MIJN
             </span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
-              ZELF GEBOUWD.
+              PROJECTEN.
             </span>
           </h2>
 
@@ -63,7 +63,7 @@ function ProjectsSection() {
             className="text-xs sm:text-sm font-light text-[#A8988B] max-w-sm mt-4 md:mt-0 leading-relaxed"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            Zeven projecten, van prototype tot werkende webapp.
+            Zeven projecten. Bij elk project kan je doorklikken naar het resultaat.
           </p>
         </motion.div>
 

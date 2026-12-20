@@ -1,6 +1,7 @@
 // App: de bovenste component. Ze zet de zes secties onder elkaar.
 import { lazy, Suspense, useEffect, useState } from 'react';
 import HeroSection from './components/HeroSection';
+import CustomCursor from './components/CustomCursor';
 
 // De hero staat meteen op het scherm. De secties eronder worden apart gedownload,
 // zodat de eerste weergave sneller klaar is (vooral op gsm).
@@ -11,7 +12,7 @@ const ExperienceSection = lazy(() => import('./components/ExperienceSection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
 
 // Wat de bezoeker kan doen om de rest van de pagina te laten laden.
-const EERSTE_ACTIES = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+const EERSTE_ACTIES = ['scroll', 'wheel', 'mousemove', 'touchstart', 'pointerdown', 'keydown'];
 const WACHTTIJD_MS = 3000;
 
 function App() {
@@ -57,6 +58,7 @@ function App() {
 
   return (
     <div className="w-full min-h-screen bg-black text-[#E8DFD8] selection:bg-[#cbb59d] selection:text-black">
+      <CustomCursor />
       {/* main = de hoofdinhoud; de voettekst met het contactformulier staat erbuiten */}
       <main>
         <HeroSection />

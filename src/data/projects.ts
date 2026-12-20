@@ -7,7 +7,7 @@ export const projects: Project[] = [
     title: 'MELT.',
     category: 'INTERACTIEF WEBCONCEPT',
     description:
-      'Een digitaal merkconcept waarin scrollen het verhaal stuurt, van cacaoboon tot chocolade. De bezoeker bepaalt zelf het tempo.',
+      'Een site over chocolade. Terwijl je scrolt, zie je een cacaoboon veranderen in een bonbon. Je bepaalt zelf hoe snel het gaat.',
     url: '/melt/index.html',
     linkLabel: 'BEKIJK LIVE',
     tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'Lenis', 'Canvas', 'WebP'],
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: 'Le Grand Chic',
     category: 'FRONTEND / MOTIONPROTOTYPE',
     description:
-      'Een Franstalig prototype voor een cursus patroontekenen, met zes modules en een 3D-canvas voor de patroonboeken. Elke module heeft een eigen accentkleur.',
+      'Een prototype in het Frans voor een cursus patroontekenen. Er zijn zes modules, elk met een eigen kleur, en de cursusboeken draaien in 3D door het beeld.',
     url: '/le-grand-chic/index.html',
     linkLabel: 'BEKIJK PROTOTYPE',
     tech: ['HTML', 'CSS', 'Three.js', 'GSAP'],
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     title: 'Maandbalans',
     category: 'WEBAPP / TEAMPROJECT SYNTRA WEST',
     description:
-      'Een persoonlijke budgetplanner die toont wat je per maand uitgeeft en hoeveel ruimte er per categorie overblijft. De app waarschuwt vanaf 80% van een budget.',
+      'Een budgetplanner die ik samen met Jens maakte bij Syntra West. Je ziet wat je deze maand uitgaf en wat er per categorie nog over is. Zit je aan 80% van een budget, dan krijg je een waarschuwing.',
     url: 'https://afafqerrouch.github.io/maandbalans-v2/',
     linkLabel: 'BEKIJK LIVE',
     tech: ['TypeScript', 'Tailwind CSS', 'Vite', 'Supabase', 'PostgreSQL'],
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     title: 'Dream Garden',
     category: 'MOTIONSTUDIE / INTERACTIEF LOOKBOOK',
     description:
-      'Een studie voor HIJOY over bladeren door een modecollectie met de scroll. Het lookbook blijft staan terwijl de beeldlagen schuiven en zoomen; een bloem met een oog vormt de overgang.',
+      'Een oefening met een modecollectie van HIJOY. Het lookbook blijft staan en de beelden schuiven en zoomen terwijl je scrolt. Een bloem met een oog brengt je van het begin naar de collectie.',
     url: '/dream-garden/index3.html',
     linkLabel: 'BEKIJK DEMO',
     tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'Tailwind CSS'],
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     title: 'Roast & Co.',
     category: 'FRONTEND / SCHOOLPROJECT',
     description:
-      'Een interactieve website voor een fictieve koffiebar in Gent. De intro volgt het verhaal van boon tot kopje, daarna blader je door het menu per categorie.',
+      'Een website voor een koffiebar in Gent die niet echt bestaat. Eerst volg je een koffieboon tot in het kopje, daarna kan je door het menu bladeren.',
     url: '/roast-co/index.html',
     linkLabel: 'BEKIJK LIVE',
     tech: ['JavaScript', 'GSAP ScrollTrigger', 'Lenis', 'Tailwind CSS'],
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     title: 'Tamarind',
     category: 'FRONTEND / SCROLLANIMATIE',
     description:
-      'Een website voor Tamarind, een wok & noodle bar. De hero vertelt in drie stappen hoe een pad thai ontstaat: de worp, de ingrediëntendans en het meesterwerk. Daarna volgen de kaart, reserveren en contact.',
+      'Een website voor een wok & noodle bar. Bovenaan zie je in drie stappen hoe een pad thai gemaakt wordt. Daaronder staan de kaart, reserveren en contact.',
     url: 'https://syntrawestcloud.be/fullstack/2026/afaf/spaghetti/',
     linkLabel: 'BEKIJK LIVE',
     tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'Lenis', 'Canvas'],
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     title: 'Velaro Aurea GTS',
     category: 'CONCEPTSITE / LEERPROJECT',
     description:
-      'Een productsite voor een fictieve sportieve SUV. Je draait de wagen 360 graden rond, wisselt tussen drie rijmodi, start een 0–100-animatie en stelt kleur en pakketten zelf samen.',
+      'Een site voor een sportieve SUV die niet echt bestaat. Je kan de wagen ronddraaien, een rijmodus kiezen en zelf een kleur en pakketten uitzoeken. De beelden zijn gerenderd in Blender.',
     url: 'https://syntrawestcloud.be/fullstack/2026/afaf/velaro/',
     linkLabel: 'BEKIJK LIVE',
     tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'SplitText', 'Lenis', 'Blender'],

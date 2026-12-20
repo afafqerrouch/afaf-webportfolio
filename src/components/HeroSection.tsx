@@ -2,67 +2,14 @@
 // Onderaan ligt de foto (jij op het podium), erboven staan de menubalk, de titel,
 // de knoppen en rechts het citaat met handtekening.
 // De animaties bij het laden staan in index.css (klassen hero-foto, hero-stap, hero-citaat, zweef).
-import { useState, useEffect, useRef } from 'react';
+// Het gouden punt dat de muis volgt staat in CustomCursor.tsx en werkt op de hele site.
 import { navItems } from '../data/navigation';
 import Embleem from './Embleem';
 import MobileMenu from './MobileMenu';
 
 function HeroSection() {
-  const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const [cursorInHero, setCursorInHero] = useState(false);
-
-  useEffect(() => {
-    const last = { x: -100, y: -100 };
-
-    // The custom cursor replaces the native one only inside the hero,
-    // so it must disappear as soon as the pointer is over another section.
-    const syncVisibility = () => {
-      const rect = sectionRef.current?.getBoundingClientRect();
-      setCursorInHero(
-        !!rect && last.x >= 0 && last.y >= rect.top && last.y <= rect.bottom
-      );
-    };
-    const handleMouseMove = (e: MouseEvent) => {
-      last.x = e.clientX;
-      last.y = e.clientY;
-      setCursorPos({ x: e.clientX, y: e.clientY });
-      syncVisibility();
-    };
-    const handleMouseOut = (e: MouseEvent) => {
-      if (!e.relatedTarget) {
-        last.x = -100;
-        setCursorInHero(false);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('scroll', syncVisibility, { passive: true });
-    document.addEventListener('mouseout', handleMouseOut);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('scroll', syncVisibility);
-      document.removeEventListener('mouseout', handleMouseOut);
-    };
-  }, []);
-
   return (
-    <section id="top" ref={sectionRef} className="relative w-full min-h-[100svh] lg:h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black lg:cursor-none">
-      {/* ================= 1. MINIMAL CUSTOM CURSOR ================= */}
-      {cursorInHero && (
-        <div
-          className="hero-cursor hidden lg:block fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-[#D4AF37]/40 backdrop-blur-[1px]"
-          style={{
-            transform: `translate(${cursorPos.x - (isHovered ? 24 : 5)}px, ${cursorPos.y - (isHovered ? 24 : 5)}px)`,
-            width: isHovered ? 48 : 10,
-            height: isHovered ? 48 : 10,
-            backgroundColor: isHovered ? 'rgba(212, 175, 55, 0.1)' : 'rgba(235, 215, 195, 0.95)',
-          }}
-        />
-      )}
-
+    <section id="top" className="relative w-full min-h-[100svh] lg:h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black">
       {/* ================= 2. VASTE BEELDLAAG ================= */}
       <div className="absolute lg:fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
         {/* Eén foto, twee uitsnedes: de browser kiest zelf welke hij downloadt.
@@ -111,8 +58,6 @@ function HeroSection() {
         <header className="relative flex items-center justify-between w-full pointer-events-auto">
           <a
             href="#top"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
             className="inline-flex h-11 items-center text-xs sm:text-sm font-semibold tracking-[0.35em] uppercase text-[#EAD8C7] hover:opacity-75 transition-opacity"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
@@ -129,8 +74,6 @@ function HeroSection() {
               <a
                 key={item.name}
                 href={item.href}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
                 className="relative group py-1 transition-colors duration-300 hover:text-[#FFF5EB]"
               >
                 {item.name}
@@ -145,8 +88,6 @@ function HeroSection() {
           {/* Laptop en desktop: knop naar contact */}
           <a
             href="#contact"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
             className="group hidden lg:flex items-center space-x-2 text-[11px] tracking-[0.24em] font-light uppercase py-2 px-4 border border-[#8C6D4F]/50 hover:border-[#D4AF37] text-[#EAD8C7] transition-all duration-300 backdrop-blur-sm"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
@@ -203,9 +144,9 @@ function HeroSection() {
               style={{ fontFamily: "'Montserrat', sans-serif", animationDelay: '0.52s' }}
             >
               <p>
-                Ik bouw interactieve websites met aandacht voor vormgeving.
+                Ik ben Afaf en ik leer websites bouwen bij Syntra West.
                 <br />
-                Van de eerste interactie tot de data achter het scherm.
+                Het liefst maak ik pagina's waar iets gebeurt als je scrolt.
               </p>
             </div>
 
@@ -217,8 +158,6 @@ function HeroSection() {
               {/* Explore My Work CTA */}
               <a
                 href="#projecten"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
                 className="relative inline-flex items-center space-x-3 whitespace-nowrap hover:scale-[1.02] px-5 sm:px-7 py-3.5 border border-[#8C6D4F] bg-[#120F0C]/80 hover:border-[#D4AF37] text-[#EAD8C7] hover:text-[#FFF5EB] text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_25px_rgba(212,175,55,0.18)]"
               >
                 <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#E8D7C5]/40 to-transparent pointer-events-none" />
@@ -231,8 +170,6 @@ function HeroSection() {
               {/* Tweede knop: naar het contactformulier */}
               <a
                 href="#contact"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
                 className="relative inline-flex items-center space-x-2 whitespace-nowrap hover:scale-[1.02] px-5 sm:px-7 py-3.5 border border-[#8C6D4F]/40 hover:border-[#8C6D4F] text-[#BFA895] hover:text-[#EAD8C7] text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300"
               >
                 <span>NEEM CONTACT OP</span>
@@ -257,8 +194,8 @@ function HeroSection() {
               className="text-[9.5px] font-medium tracking-[0.24em] uppercase text-[#E0D3C5] space-y-1 mb-3"
               style={{ fontFamily: "'Montserrat', sans-serif" }}
             >
-              <p>EEN GOEDE WEBSITE VOEL JE,</p>
-              <p>NOG VOOR JE HEM LEEST.</p>
+              <p>IK LEER HET MEEST</p>
+              <p>DOOR HET ZELF TE BOUWEN.</p>
             </div>
 
             {/* 3. Gold Accent Line */}

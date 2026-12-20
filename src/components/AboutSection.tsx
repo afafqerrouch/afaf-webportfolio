@@ -124,10 +124,10 @@ function AboutSection() {
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
-                  ONTWERP EN TECHNIEK.
+                  EVEN
                 </span>
                 <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.3)]">
-                  HAND IN HAND.
+                  VOORSTELLEN.
                 </span>
               </h2>
             </motion.div>
@@ -138,7 +138,7 @@ function AboutSection() {
               className="text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-10 max-w-xl"
               style={{ fontFamily: "'Montserrat', sans-serif" }}
             >
-              Ik ben <span className="text-[#F3DBB3] font-medium">Afaf Qerrouech</span>, webontwikkelaar in opleiding uit de regio Kortrijk. Ik volg de opleiding Full Stack Developer bij Syntra West. Mijn focus ligt op frontend en interactie, en ik leer tegelijk hoe gebruikersaccounts, gegevens en de databank achter een interface samenwerken. Mijn volgende stap is een junior developerrol.
+              Ik ben <span className="text-[#F3DBB3] font-medium">Afaf Qerrouech</span> en ik kom uit de regio Kortrijk. Ik volg de opleiding Full Stack Developer bij Syntra West. Frontend doe ik het liefst: de kant van een website die je ziet en waar je op klikt. In de les leer ik nu ook wat erachter zit, zoals accounts en een databank. Na de opleiding wil ik als junior developer aan de slag.
             </motion.p>
 
             {/* De vier cijfers uit data/stats.ts */}

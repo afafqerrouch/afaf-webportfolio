@@ -8,7 +8,7 @@ export const timeline: TimelineItem[] = [
     title: 'FULL STACK DEVELOPER',
     organization: 'SYNTRA WEST',
     description:
-      'Opleiding met focus op frontend en interactie: HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS en SQL.',
+      'Ik leer er HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS en SQL.',
   },
   {
     id: '02',
@@ -16,7 +16,7 @@ export const timeline: TimelineItem[] = [
     title: 'TEAMPROJECT MAANDBALANS',
     organization: 'SYNTRA WEST, SAMEN MET JENS',
     description:
-      'Een budgetplanner gebouwd als praktijkopdracht, met gebruikersaccounts en een databank achter de interface.',
+      'Onze praktijkopdracht: een budgetplanner met accounts en een databank.',
   },
   {
     id: '03',
@@ -24,6 +24,6 @@ export const timeline: TimelineItem[] = [
     title: 'EIGEN PORTFOLIO ONLINE',
     organization: 'AFAFTECH.BE',
     description:
-      'Mijn eigen portfolio, gebouwd met React, TypeScript en Tailwind CSS en online gezet via GitHub Pages.',
+      'Mijn eigen site, gemaakt met React, TypeScript en Tailwind CSS.',
   },
 ];

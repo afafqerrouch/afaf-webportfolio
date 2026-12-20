@@ -68,10 +68,10 @@ function ContactSection() {
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-                    LATEN WE
+                    STUUR ME
                   </span>
                   <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
-                    KENNISMAKEN.
+                    EEN BERICHT.
                   </span>
                 </h2>
               </motion.div>
@@ -80,8 +80,8 @@ function ContactSection() {
                 className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-relaxed max-w-md"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                Zoek je een junior developer, of wil je iets vragen over een van mijn projecten? Stuur me
-                een bericht.
+                Zoek je een junior developer of heb je een vraag over een project? Schrijf me gerust, ik antwoord
+                zo snel ik kan.
               </p>
 
               {/* Het adres staat ook leesbaar op de pagina, voor wie geen e-mailprogramma heeft */}
@@ -196,7 +196,7 @@ function ContactSection() {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Waar kan ik je mee helpen?"
+                    placeholder="Je bericht"
                     className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-xs text-white placeholder-[#8C6D4F]/50 p-4 outline-none rounded-sm transition-colors resize-none"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   />
