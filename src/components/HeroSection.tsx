@@ -1,36 +1,11 @@
 // HeroSection: het eerste scherm.
 // Onderaan ligt de foto (jij op het podium), erboven staan de menubalk, de titel,
 // de knoppen en rechts het citaat met handtekening.
+// De animaties bij het laden staan in index.css (klassen hero-foto, hero-stap, hero-citaat, zweef).
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 import { navItems } from '../data/navigation';
-import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import Embleem from './Embleem';
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.16,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const fadeUpVariants: Variants = {
-  hidden: { opacity: 0, y: 18, filter: 'blur(6px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: {
-      duration: 1.1,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
+import MobileMenu from './MobileMenu';
 
 function HeroSection() {
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
@@ -38,7 +13,6 @@ function HeroSection() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const [cursorInHero, setCursorInHero] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const last = { x: -100, y: -100 };
@@ -75,77 +49,63 @@ function HeroSection() {
   }, []);
 
   return (
-    <section id="top" ref={sectionRef} className="relative w-full h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
+    <section id="top" ref={sectionRef} className="relative w-full min-h-[100svh] lg:h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black lg:cursor-none">
       {/* ================= 1. MINIMAL CUSTOM CURSOR ================= */}
       {cursorInHero && (
-        <motion.div
-          className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-[#D4AF37]/40 flex items-center justify-center backdrop-blur-[1px]"
-          animate={{
-            x: cursorPos.x - (isHovered ? 24 : 5),
-            y: cursorPos.y - (isHovered ? 24 : 5),
+        <div
+          className="hero-cursor hidden lg:block fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-[#D4AF37]/40 backdrop-blur-[1px]"
+          style={{
+            transform: `translate(${cursorPos.x - (isHovered ? 24 : 5)}px, ${cursorPos.y - (isHovered ? 24 : 5)}px)`,
             width: isHovered ? 48 : 10,
             height: isHovered ? 48 : 10,
             backgroundColor: isHovered ? 'rgba(212, 175, 55, 0.1)' : 'rgba(235, 215, 195, 0.95)',
           }}
-          transition={{ type: 'spring', damping: 30, stiffness: 350, mass: 0.5 }}
         />
       )}
 
       {/* ================= 2. VASTE BEELDLAAG ================= */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black flex items-center justify-end">
-        {/* Gsm en tablet: het staande beeld */}
-        <img
-          src="/images/hero-mobile.webp"
-          alt=""
-          className="md:hidden absolute inset-0 h-full w-full object-cover object-top"
-        />
-        {/* Donkere laag over het staande beeld, zodat de tekst leesbaar blijft */}
-        <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/85 via-black/70 to-black/30 pointer-events-none" />
+      <div className="absolute lg:fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
+        {/* Eén foto, twee uitsnedes: de browser kiest zelf welke hij downloadt.
+            Gsm en tablet: staande foto bovenaan. Vanaf 1024 px: liggende foto, rechts in beeld. */}
+        <picture>
+          <source media="(min-width: 1024px)" srcSet="/images/hero-end.webp" width={1920} height={1080} />
+          <img
+            src="/images/hero-mobile.webp"
+            alt=""
+            width={900}
+            height={1600}
+            fetchPriority="high"
+            decoding="async"
+            className="hero-foto absolute inset-x-0 top-0 h-[62svh] w-full object-cover object-[50%_8%] lg:inset-x-auto lg:left-[calc(68vw-78.76vh)] lg:h-screen lg:w-auto lg:max-w-none lg:object-contain"
+          />
+        </picture>
 
-        {/* Desktop: de stilstaande foto. Ze komt rustig in beeld met een lichte inzoom. */}
-        <motion.img
-          src="/images/hero-end.webp"
-          alt=""
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden md:block h-screen w-auto max-w-none object-contain translate-x-[23vw] origin-bottom"
-        />
+        {/* Gsm en tablet: de foto loopt onderaan uit in zwart, daar staat de tekst */}
+        <div className="lg:hidden absolute inset-x-0 top-0 h-[62svh] bg-gradient-to-b from-black/50 via-transparent via-45% to-black pointer-events-none" />
 
         {/* Zachte overgang naar zwart bovenaan, zodat de bovenrand van de foto niet zichtbaar is */}
-        <div className="hidden md:block absolute inset-x-0 top-0 h-[26vh] bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none" />
+        <div className="hidden lg:block absolute inset-x-0 top-0 h-[26vh] bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none" />
 
         {/* Zachte overgang naar zwart aan de rechterrand van de foto */}
-        <div className="hidden md:block absolute inset-y-0 right-0 w-[16vw] bg-gradient-to-l from-black via-black/80 to-transparent pointer-events-none" />
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-[16vw] bg-gradient-to-l from-black via-black/80 to-transparent pointer-events-none" />
 
         {/* Zachte overgang naar zwart aan de linkerkant, achter de tekst */}
-        <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-black via-black/85 to-transparent pointer-events-none" />
+        <div className="hidden lg:block absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-black via-black/85 to-transparent pointer-events-none" />
 
         {/* ================= 3. ANIMATED WATERMARK EMBLEM ================= */}
-        <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 pointer-events-none flex items-center justify-center z-10">
+        <div className="hidden lg:flex absolute bottom-10 right-12 pointer-events-none items-center justify-center z-10">
           <div className="relative flex items-center justify-center">
             <div className="absolute w-36 h-36 bg-black/85 rounded-full blur-xl" />
 
-            <motion.div
-              animate={{
-                y: [-3, 3, -3],
-                scale: [1, 1.03, 1],
-              }}
-              transition={{
-                duration: 4.5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="relative flex items-center justify-center"
-            >
+<div className="zweef relative flex items-center justify-center">
               <Embleem />
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* ================= 4. CONTENT LAYER ================= */}
-      <div className="relative z-10 flex flex-col justify-between h-full w-full px-6 sm:px-12 lg:px-16 pt-6 pb-8 pointer-events-none">
+      <div className="relative z-10 flex flex-col justify-between min-h-[100svh] lg:min-h-0 lg:h-full w-full px-6 sm:px-12 lg:px-16 pt-6 pb-8 pointer-events-none">
         
         {/* Navigation Bar */}
         <header className="relative flex items-center justify-between w-full pointer-events-auto">
@@ -153,7 +113,7 @@ function HeroSection() {
             href="#top"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="text-xs sm:text-sm font-semibold tracking-[0.35em] uppercase text-[#EAD8C7] hover:opacity-75 transition-opacity"
+            className="inline-flex h-11 items-center text-xs sm:text-sm font-semibold tracking-[0.35em] uppercase text-[#EAD8C7] hover:opacity-75 transition-opacity"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             AFAF.
@@ -161,7 +121,8 @@ function HeroSection() {
 
           {/* Navigation Links */}
           <nav
-            className="hidden md:flex items-center space-x-8 lg:space-x-10 text-[11px] tracking-[0.28em] font-light uppercase text-[#C4B5A5] absolute left-1/2 -translate-x-1/2"
+            aria-label="Hoofdmenu"
+            className="hidden lg:flex items-center space-x-6 xl:space-x-10 whitespace-nowrap text-[11px] tracking-[0.28em] font-light uppercase text-[#C4B5A5] absolute left-1/2 -translate-x-1/2"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             {navItems.map((item) => (
@@ -178,12 +139,15 @@ function HeroSection() {
             ))}
           </nav>
 
-          {/* Right Action */}
+          {/* Gsm en tablet: menuknop */}
+          <MobileMenu />
+
+          {/* Laptop en desktop: knop naar contact */}
           <a
             href="#contact"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="group flex items-center space-x-2 text-[11px] tracking-[0.24em] font-light uppercase py-2 px-4 border border-[#8C6D4F]/50 hover:border-[#D4AF37] text-[#EAD8C7] transition-all duration-300 backdrop-blur-sm ml-auto md:ml-0"
+            className="group hidden lg:flex items-center space-x-2 text-[11px] tracking-[0.24em] font-light uppercase py-2 px-4 border border-[#8C6D4F]/50 hover:border-[#D4AF37] text-[#EAD8C7] transition-all duration-300 backdrop-blur-sm"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             <span>CONTACT</span>
@@ -194,19 +158,16 @@ function HeroSection() {
         </header>
 
         {/* Main Hero Row */}
-        <div className="relative flex flex-col md:flex-row items-center justify-between w-full pt-4 pb-2 my-auto">
+        <div className="relative flex flex-col lg:flex-row items-start lg:items-center justify-between w-full pt-4 pb-2 mt-auto lg:my-auto">
           
           {/* LEFT: Balanced Headline & Actions */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="max-w-sm sm:max-w-md md:max-w-lg lg:max-w-[37rem] xl:max-w-[40rem] pointer-events-auto z-20"
+          <div
+            className="w-full max-w-lg lg:max-w-[30rem] xl:max-w-[40rem] pointer-events-auto z-20"
           >
             {/* Massive Condensed Headline */}
-            <motion.div variants={fadeUpVariants} className="relative mb-3.5 select-none">
+            <div className="hero-stap relative mb-3.5 select-none" style={{ animationDelay: '0.2s' }}>
               <h1
-                className="text-6xl sm:text-7xl md:text-8xl lg:text-[7.2rem] xl:text-[7.8rem] tracking-tight uppercase leading-[0.83]"
+                className="text-[clamp(3.4rem,17vw,6rem)] lg:text-[clamp(5.5rem,10.5vw,7.8rem)] tracking-tight uppercase leading-[0.83]"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 {/* Regel 1 */}
@@ -224,74 +185,67 @@ function HeroSection() {
                   BEWEGEN
                 </span>
               </h1>
-            </motion.div>
+            </div>
 
             {/* Subtitle Technologies */}
-            <motion.div variants={fadeUpVariants} className="mb-4">
+            <div className="hero-stap mb-4" style={{ animationDelay: '0.36s' }}>
               <p
                 className="text-[10px] sm:text-[11px] md:text-xs font-normal tracking-[0.28em] uppercase text-[#C4B29E]"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                WEBONTWIKKELAAR IN OPLEIDING <span className="text-[#8C6D4F] mx-1">•</span> FRONTEND <span className="text-[#8C6D4F] mx-1">•</span> INTERACTIE
+                WEBONTWIKKELAAR IN OPLEIDING <span className="text-[#A98C6E] mx-1">•</span> FRONTEND <span className="text-[#A98C6E] mx-1">•</span> INTERACTIE
               </p>
-            </motion.div>
+            </div>
 
             {/* 3-Line Description */}
-            <motion.div
-              variants={fadeUpVariants}
-              className="text-xs sm:text-sm md:text-[13.5px] font-light text-[#A8988B] leading-[1.8] tracking-wide max-w-lg mb-6 space-y-1"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            <div
+              className="hero-stap text-xs sm:text-sm md:text-[13.5px] font-light text-[#A8988B] leading-[1.8] tracking-wide max-w-lg mb-6 space-y-1"
+              style={{ fontFamily: "'Montserrat', sans-serif", animationDelay: '0.52s' }}
             >
               <p>
                 Ik bouw interactieve websites met aandacht voor vormgeving.
                 <br />
                 Van de eerste interactie tot de data achter het scherm.
               </p>
-            </motion.div>
+            </div>
 
             {/* CTA Buttons */}
-            <motion.div
-              variants={fadeUpVariants}
-              className="flex flex-row items-center gap-4 sm:gap-6"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            <div
+              className="hero-stap flex flex-row flex-wrap items-center gap-3 sm:gap-6"
+              style={{ fontFamily: "'Montserrat', sans-serif", animationDelay: '0.68s' }}
             >
               {/* Explore My Work CTA */}
-              <motion.a
+              <a
                 href="#projecten"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                whileHover={{ scale: 1.02 }}
-                className="relative inline-flex items-center space-x-3 px-6 sm:px-7 py-3.5 border border-[#8C6D4F] bg-[#120F0C]/80 hover:border-[#D4AF37] text-[#EAD8C7] hover:text-[#FFF5EB] text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_25px_rgba(212,175,55,0.18)]"
+                className="relative inline-flex items-center space-x-3 whitespace-nowrap hover:scale-[1.02] px-5 sm:px-7 py-3.5 border border-[#8C6D4F] bg-[#120F0C]/80 hover:border-[#D4AF37] text-[#EAD8C7] hover:text-[#FFF5EB] text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_25px_rgba(212,175,55,0.18)]"
               >
                 <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#E8D7C5]/40 to-transparent pointer-events-none" />
                 <span>BEKIJK PROJECTEN</span>
                 <span className="transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-xs">
                   ↗
                 </span>
-              </motion.a>
+              </a>
 
               {/* Tweede knop: naar het contactformulier */}
-              <motion.a
+              <a
                 href="#contact"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                whileHover={{ scale: 1.02 }}
-                className="relative inline-flex items-center space-x-2 px-6 sm:px-7 py-3.5 border border-[#8C6D4F]/40 hover:border-[#8C6D4F] text-[#BFA895] hover:text-[#EAD8C7] text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300"
+                className="relative inline-flex items-center space-x-2 whitespace-nowrap hover:scale-[1.02] px-5 sm:px-7 py-3.5 border border-[#8C6D4F]/40 hover:border-[#8C6D4F] text-[#BFA895] hover:text-[#EAD8C7] text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300"
               >
                 <span>NEEM CONTACT OP</span>
                 <span className="transform transition-transform duration-300 group-hover:translate-y-0.5 text-xs">
                   ↓
                 </span>
-              </motion.a>
-            </motion.div>
-          </motion.div>
+              </a>
+            </div>
+          </div>
 
           {/* RIGHT: Floating Quote & Signature Card */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden lg:flex flex-col items-start pointer-events-auto z-20 select-none"
+          <div
+            className="hero-citaat hidden xl:flex flex-col items-start pointer-events-auto z-20 select-none"
           >
             {/* 1. Quote Mark */}
             <span className="text-xl text-[#C99E5D] leading-none font-serif mb-2">
@@ -320,7 +274,7 @@ function HeroSection() {
             >
               Afaf
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom Spacer */}

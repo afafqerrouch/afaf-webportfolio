@@ -87,7 +87,7 @@ function ExperienceSection() {
               >
                 {/* Desktop Year (Left side of track) */}
                 <div className="hidden md:block w-[140px] shrink-0 pr-8 pt-0.5 text-right">
-                  <span className="text-[10px] font-mono tracking-[0.2em] text-[#8C6D4F] group-hover:text-[#D4AF37] transition-colors">
+                  <span className="text-[10px] font-mono tracking-[0.2em] text-[#A98C6E] group-hover:text-[#D4AF37] transition-colors">
                     {stop.year}
                   </span>
                 </div>
@@ -115,7 +115,7 @@ function ExperienceSection() {
                   </h3>
                   
                   <span 
-                    className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                    className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#A98C6E] mb-2"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     {stop.organization}

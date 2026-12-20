@@ -147,7 +147,7 @@ function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-naam"
-                      className="block text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                      className="block text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#A98C6E] mb-2"
                     >
                       {'// NAAM'}
                     </label>
@@ -166,7 +166,7 @@ function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                      className="block text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#A98C6E] mb-2"
                     >
                       {'// E-MAIL'}
                     </label>
@@ -186,7 +186,7 @@ function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-bericht"
-                    className="block text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                    className="block text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#A98C6E] mb-2"
                   >
                     {'// BERICHT'}
                   </label>
@@ -216,16 +216,16 @@ function ContactSection() {
 
         {/* Voettekst */}
         <div className="pt-16 mt-16 border-t border-[#8C6D4F]/15 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
-          <span className="text-[10px] font-mono tracking-widest text-[#8C6D4F] uppercase">
+          <span className="text-[10px] font-mono tracking-widest text-[#A98C6E] uppercase">
             PORTFOLIO {'//'} EDITIE 2026
           </span>
-          <span className="text-[10px] font-mono text-[#8C6D4F]">
+          <span className="text-[10px] font-mono text-[#A98C6E]">
             © {new Date().getFullYear()} • AFAF QERROUECH
           </span>
         </div>
         {/* Privacy */}
         <p
-          className="mt-6 text-[11px] font-light text-[#8C6D4F] text-center sm:text-left leading-relaxed"
+          className="mt-6 text-[11px] font-light text-[#A98C6E] text-center sm:text-left leading-relaxed"
           style={{ fontFamily: "'Montserrat', sans-serif" }}
         >
           Deze site gebruikt geen cookies en geen tracking. Je e-mailadres gebruik ik alleen om je te antwoorden.

@@ -32,6 +32,17 @@ Andere commando's: `npm run build` (maakt de map `dist` om online te zetten) en 
 | Hero-foto | `public/images/hero-end.webp` (desktop) en `hero-mobile.webp` (gsm) |
 | Foto's | `public/images/` |
 
+## Schermbreedtes
+
+- Tot 1023 px (gsm en tablet): staande hero-foto bovenaan, een menuknop (`MobileMenu.tsx`) en de projectkaarten onder elkaar (`ProjectList.tsx`).
+- Vanaf 1024 px (laptop en desktop): liggende hero-foto rechts, de gewone menubalk en de stapelkaarten (`ProjectStack.tsx`).
+
+## Snelheid
+
+- De hero staat meteen op het scherm. De secties eronder laden bij de eerste actie van de bezoeker (scrollen, tikken, een toets) of vanzelf na 3 seconden. Dat staat in `src/App.tsx`.
+- De animaties van de hero zijn gewone CSS (`src/index.css`), zonder extra JavaScript.
+- Meten doe je in Chrome: F12 → tabblad Lighthouse → "Analyze page load", één keer voor Mobile en één keer voor Desktop.
+
 ## Online zetten
 
 De site staat op `afaftech.be` via GitHub Pages. Bij elke push naar de branch `main` bouwt GitHub de site en zet ze online
