@@ -1,4 +1,0 @@
-/* Ingang voor de homepagina. De volgorde telt: latere bestanden winnen bij gelijke selectors. */
-@import "../gedeeld.css";
-@import "../home.css";
-@import "../navigatie.css";

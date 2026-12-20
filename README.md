@@ -1,89 +1,93 @@
-# Afaf Qerrouech — webportfolio
+# Afaf Qerrouech — cinematic portfolio
 
-Site in drie talen (nl, en, fr) met de demo Roast & Co, op **https://afaftech.be**.
-Gebouwd met **Vite** en **TypeScript**, gepubliceerd via GitHub Pages.
+Een one-page portfolio in React, TypeScript en Tailwind CSS.
+Opbouw en beweging komen uit het project `cinematic-portfolio` van @sl.devspace
+(github.com/lohithadamisetti123/cinematic-portfolio). Alle teksten en foto's zijn van Afaf.
 
-## Werken aan de site
+## Starten
 
-```bash
-npm install        # eenmalig
-npm run dev        # ontwikkelserver met live herladen → http://localhost:5173
-npm run build      # pagina's maken, alles controleren en de site bouwen in dist/
-npm run preview    # de gebouwde site (dist/) lokaal bekijken
-npm run check      # alleen de TypeScript controleren
-```
-
-**Publiceren:** push naar `main`. GitHub Actions (`.github/workflows/publiceer.yml`) voert
-`npm run build` uit en zet `dist/` online. Je commit `dist/` dus níét.
-Eenmalig nodig: *Settings → Pages → Source: GitHub Actions*.
-
-Pas je iets aan in `html/` terwijl `npm run dev` loopt? Voer dan `npm run build:html` uit
-(of herstart `npm run dev`) om de pagina's opnieuw te maken.
-
-## Een blogpost schrijven (alleen Nederlands)
-
-1. Kopieer `inhoud/blog/_sjabloon.md` en noem de kopie `JJJJ-MM-DD-korte-naam.md`,
-   bv. `inhoud/blog/2026-12-10-sql-joins.md` (kleine letters, cijfers en `-`, geen spaties).
-2. Vul bovenaan `titel`, `samenvatting` en `tags` in, en schrijf je tekst eronder (Markdown).
-3. Bekijken: `npm run dev` → http://localhost:5173/blog/
-4. Online zetten: `git add .` → `git commit -m "Blog: sql joins"` → `git push`. Na ± 2 minuten staat het op afaftech.be/blog.
-
-De datum komt uit de bestandsnaam. Bestanden die met `_` beginnen, worden niet gepubliceerd (handig voor concepten).
-De blog verschijnt vanzelf in de lijst, in de sitemap voor Google en krijgt gegevens voor Google (BlogPosting).
-
-## Mappen
+Werkmap: de map van dit project.
 
 ```
-inhoud/blog/       je blogposts als .md-bestanden (zie hierboven)
-html/
-  sjablonen/       opbouw van index.html en projecten.html (één keer, voor alle talen),
-                   en blog-overzicht.html / blog-post.html
-  delen/           stukken die op meer pagina's staan: kop.html (logo, menu, talen),
-                   meta.html (CSP-beveiliging, canonical, deelbeeld voor sociale media),
-                   persoon.html (gegevens voor Google over wie je bent; alleen op de startpagina),
-                   blog-kop.html (kop van de blog, zonder taalknoppen)
-  vertalingen/     nl.json, en.json, fr.json: de teksten per taal (zelfde sleutels)
-bouw/              generator: maakt uit html/ en inhoud/blog/ de pagina's index.html, en/…, fr/…, blog/… en public/sitemap.xml
-                   (die gemaakte bestanden commit je niet)
-src/               alle TypeScript
-  paginas/         startpunt per pagina: home.ts, projecten.ts, roastco.ts
-  gedeeld/         hulpjes voor meerdere pagina's
-  portfolio/       draai-animaties, MELT-scrollscène, reels, taalwissel
-  roastco/         scrollverhaal, frames, navigatie en menu van Roast & Co
-css/
-  paginas/         één ingang per pagina, importeert de rest in de juiste volgorde
-  gedeeld.css      kleuren en maten die op beide pagina's terugkomen
-  home.css · projecten.css · projecten-extra.css · navigatie.css
-roast-co/          de demo (index.html + css/app.css, gebouwd door Tailwind)
-public/            gaat ongewijzigd mee naar de site: beelden, frames, lettertypes, CNAME,
-                   404.html (eigen foutpagina) en robots.txt
-vite.config.ts     welke pagina's Vite bouwt
+npm install
+npm run dev
 ```
 
-Plaatshouders in een sjabloon: `{{t:sleutel}}` (tekst), `{{pad}}` (pad naar de hoofdmap),
-`{{site}}` (https://afaftech.be, ingesteld in `bouw/site.ts`), `{{taal:htmlLang}}`,
-`{{huidig:nl}}` (markeert de actieve taalknop), `{{deel:kop}}` (voegt html/delen/kop.html in) en
-`{{pagina:linkOverMij}}` enz. (wat per pagina verschilt, ingesteld in `bouw/paginas.ts`).
+Open daarna `http://localhost:5173/`.
 
-Beelden in `public/` gebruik je met een pad vanaf de hoofdmap, bv. `/assets/melt/00.webp`.
+Andere commando's: `npm run build` (maakt de map `dist` om online te zetten) en `npm run lint` (controleert de code met Oxlint).
 
-## Afspraken (clean code)
+## Waar pas je wat aan
 
-1. Eén bestand = één taak; de bestandsnaam zegt die taak.
-2. Eén functie = één taak, maximaal ± 25 regels.
-3. Functies beginnen met een werkwoord, booleans met is/heeft/mag.
-4. Geen magische getallen: vaste waarden krijgen een naam (in TypeScript een constante, in CSS een variabele in `:root`).
-5. DRY: één regel staat op één plaats.
-6. HTML: herhaalde elementen hebben een `data-id`.
-7. Gedeelde toestand pas je alleen aan via de functies in `*toestand.ts` / `*voorraad.ts`.
+| Wat | Bestand |
+|---|---|
+| Projecten | `src/data/projects.ts` |
+| Skills | `src/data/skills.ts` |
+| Tijdlijn (ervaring) | `src/data/timeline.ts` |
+| Cijfers onder de bio | `src/data/stats.ts` |
+| Links in de menubalk | `src/data/navigation.ts` |
+| Titel, rollen, citaat in de hero | `src/components/HeroSection.tsx` |
+| Bio | `src/components/AboutSection.tsx` |
+| E-mailadres en LinkedIn | bovenaan in `src/components/ContactSection.tsx` |
+| Hero-foto | `public/images/hero-end.webp` (desktop) en `hero-mobile.webp` (gsm) |
+| Foto's | `public/images/` |
 
-## Beveiliging
+## Online zetten
 
-- Geen enkele pagina laadt scripts, stijlen of lettertypes van buiten. GSAP, Lenis en Bootstrap Icons komen uit npm
-  (`src/gedeeld/gsapglobaal.ts`, `src/gedeeld/lenisglobaal.ts`, de import in `src/paginas/roastco.ts`) en zitten in de eigen bundel.
-- De Content-Security-Policy (CSP) laat alleen eigen bestanden toe. Ze staat op twee plaatsen: `html/delen/meta.html`
-  (portfolio en blog) en bovenaan `roast-co/index.html` (de demo). Pas je de ene aan, pas dan ook de andere aan.
-  Voeg je een externe dienst toe (bv. een formulier of video van YouTube), zet dat adres dan ook in de CSP.
-- De formulieren van Roast & Co versturen niets (`src/roastco/formulieren/demoformulieren.ts`): ze tonen alleen een demo-melding.
-- `.github/dependabot.yml` controleert elke week de pakketten en maakt een pull request bij een nieuwe versie.
-  Zelf controleren kan met `npm audit`.
+De site staat op `afaftech.be` via GitHub Pages. Bij elke push naar de branch `main` bouwt GitHub de site en zet ze online
+(`.github/workflows/publiceer.yml`).
+
+In `public/` staan bestanden die ongewijzigd mee online gaan:
+
+| Bestand of map | Waarvoor |
+|---|---|
+| `CNAME` | koppelt de site aan het domein afaftech.be |
+| `google8852df601151d263.html` | bewijs voor Google Search Console; niet verwijderen |
+| `robots.txt`, `sitemap.xml` | voor zoekmachines |
+| `404.html` | pagina bij een adres dat niet bestaat |
+| `roast-co/` en `bundels/` | de live demo van Roast & Co. (kant-en-klaar gebouwd) |
+| `video/` | de reels van MELT. en Tamarind |
+
+## Structuur
+
+```
+src/
+├── components/   één component per bestand, bestandsnaam = componentnaam
+├── data/         de inhoud van de site
+├── types/        de TypeScript-types van die inhoud
+├── hooks/        usePrefersReducedMotion
+├── App.tsx
+├── index.css
+└── main.tsx
+public/images/    hero-end.webp, hero-mobile.webp, portrait-about.webp
+```
+
+## Regels uit de cursus React Full Stack (In2Sites) die hier gevolgd zijn
+
+- Vite met de template `react-ts`, Oxlint als linter (hoofdstuk 02).
+- Tailwind CSS via `@tailwindcss/vite`; `src/index.css` begint met `@import "tailwindcss";` (hoofdstuk 06).
+- Componenten als `function Naam() {}` met onderaan `export default Naam;`, één per bestand (hoofdstuk 05).
+- Afbeeldingen in `public/images/`, in de code als `/images/...` met een `alt` (hoofdstuk 06).
+- Types in `src/types/`, lijsten met `.map()` en een `key` (hoofdstukken 08 en 09).
+
+## Wat niet in de cursus staat
+
+| Package | Waarvoor |
+|---|---|
+| `framer-motion` | alle animaties: tekst die binnenkomt, het portret dat meedraait, de gouden lijn in de tijdlijn |
+| `lenis` | vloeiende scroll in de stapelkaarten (`ScrollStack.tsx`) |
+| `@fontsource/...` | de lettertypes Bebas Neue, Montserrat en Herr Von Muellerhoff uit het project zelf, zonder Google Fonts |
+
+`ScrollStack.tsx` is het moeilijkste bestand: het rekent bij elke scroll uit waar elke kaart moet staan.
+Je hoeft het niet te wijzigen om projecten toe te voegen.
+
+## Toegankelijkheid
+
+- Wie "minder beweging" heeft ingesteld, ziet de hero-foto meteen, zonder inzoom.
+- Op gsm en tablet staat het staande beeld `hero-mobile.webp`.
+- Het contactformulier opent het e-mailprogramma van de bezoeker; het adres staat ook leesbaar op de pagina.
+
+## Nog niet gedaan
+
+- Op gsm is er geen menu: de links in de menubalk zijn alleen op desktop zichtbaar.
+- Oxlint geeft één waarschuwing in `ScrollStack.tsx` (een ref in de opruimfunctie). De site werkt ermee.
