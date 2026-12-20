@@ -46,8 +46,7 @@ In `public/` staan bestanden die ongewijzigd mee online gaan:
 | `robots.txt`, `sitemap.xml` | voor zoekmachines |
 | `404.html` | pagina bij een adres dat niet bestaat |
 | `roast-co/` en `bundels/` | de live demo van Roast & Co. (kant-en-klaar gebouwd) |
-| `video/` | de reel van MELT. |
-| `dream-garden/`, `le-grand-chic/` | de demo's van Dream Garden en Le Grand Chic (gewone HTML, CSS en JavaScript) |
+| `melt/`, `dream-garden/`, `le-grand-chic/` | de demo's van MELT., Dream Garden en Le Grand Chic (gewone HTML, CSS en JavaScript) |
 
 ## Structuur
 

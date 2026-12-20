@@ -8,12 +8,12 @@ export const projects: Project[] = [
     category: 'INTERACTIEF WEBCONCEPT',
     description:
       'Een digitaal merkconcept waarin scrollen het verhaal stuurt, van cacaoboon tot chocolade. De bezoeker bepaalt zelf het tempo.',
-    url: '/video/melt-reel.mp4',
-    linkLabel: 'BEKIJK DE REEL',
-    tech: ['JavaScript', 'Canvas', 'WebP', 'Responsive design'],
+    url: '/melt/index.html',
+    linkLabel: 'BEKIJK LIVE',
+    tech: ['JavaScript', 'GSAP', 'ScrollTrigger', 'Lenis', 'Canvas', 'WebP'],
     metrics: [
       { label: 'TYPE', value: 'Interactief webconcept' },
-      { label: 'BEWEGING', value: '84 beelden op canvas' },
+      { label: 'BEWEGING', value: '336 beelden op canvas' },
       { label: 'TOEGANKELIJK', value: 'Stilstaand beeld mogelijk' },
     ],
   },

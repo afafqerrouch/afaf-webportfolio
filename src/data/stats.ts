@@ -4,6 +4,6 @@ import type { Stat } from '../types/stat';
 export const stats: Stat[] = [
   { value: '7', label: 'Projecten', highlight: false },
   { value: '8', label: 'Technologieën', highlight: true },
-  { value: '6', label: "Live demo's", highlight: false },
+  { value: '7', label: "Live demo's", highlight: false },
   { value: '2026', label: 'Start opleiding', highlight: true },
 ];
